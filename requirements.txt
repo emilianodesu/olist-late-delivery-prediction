@@ -1,0 +1,5 @@
+kaggle
+psycopg[binary]
+pandas
+pyarrow
+python-dotenv

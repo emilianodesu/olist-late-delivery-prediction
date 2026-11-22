@@ -1,0 +1,7 @@
+log_id,table_name,source_file,loaded_at,row_count,file_sha256
+1,bronze.orders,olist_orders_dataset.csv,2026-11-22 19:02:43.588240+00:00,99441,8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf
+2,bronze.order_items,olist_order_items_dataset.csv,2026-11-22 19:02:43.720955+00:00,112650,0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279
+3,bronze.products,olist_products_dataset.csv,2026-11-22 19:02:43.834252+00:00,32951,3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc
+4,bronze.sellers,olist_sellers_dataset.csv,2026-11-22 19:02:43.860529+00:00,3095,1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e
+5,bronze.customers,olist_customers_dataset.csv,2026-11-22 19:02:43.870830+00:00,99441,983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2
+6,bronze.category_translation,product_category_name_translation.csv,2026-11-22 19:02:43.947011+00:00,71,a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278

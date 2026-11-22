@@ -1,0 +1,8 @@
+metric_name,bronze_value,silver_value,gold_value,diff_bronze_silver,diff_silver_gold,diff_bronze_gold,status
+order_count,99441.0,99441.0,99441.0,0.0,0.0,0.0,OK
+order_item_count,112650.0,112650.0,112650.0,0.0,0.0,0.0,OK
+total_item_price,13591643.7,13591643.7,13591643.7,0.0,0.0,0.0,OK
+total_freight_value,2251909.54,2251909.54,2251909.54,0.0,0.0,0.0,OK
+delivery_item_count,112650.0,112650.0,112650.0,0.0,0.0,0.0,OK
+delivery_total_price,13591643.7,13591643.7,13591643.7,0.0,0.0,0.0,OK
+delivery_total_freight,2251909.54,2251909.54,2251909.54,0.0,0.0,0.0,OK

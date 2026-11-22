@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Raw downloaded data (keep .gitkeep markers)
+data/raw/*.csv
+data/raw/*.zip
+!data/raw/.gitkeep
+!data/exports/.gitkeep
+
+# OS & temporary files
+.DS_Store
+*.log
+*.tmp
