@@ -21,3 +21,9 @@ data/raw/*.zip
 .DS_Store
 *.log
 *.tmp
+
+# Modelado: features regenerables con scripts/build_features.py
+data/features/
+# Puntuaciones: se versiona solo el Parquet (el CSV es una copia pesada)
+data/scores/*.csv
+.venv/

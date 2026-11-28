@@ -1,0 +1,32 @@
+{
+  "logit|sin_historial": {
+    "C": 0.01,
+    "class_weight": null
+  },
+  "logit|historial": {
+    "C": 0.01,
+    "class_weight": null
+  },
+  "catboost|sin_historial": {
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 3
+  },
+  "catboost|historial": {
+    "depth": 4,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10
+  },
+  "lightgbm|sin_historial": {
+    "num_leaves": 15,
+    "learning_rate": 0.03,
+    "min_child_samples": 50
+  },
+  "lightgbm|historial": {
+    "num_leaves": 15,
+    "learning_rate": 0.03,
+    "min_child_samples": 200
+  },
+  "combinacion_logit_sin_historial|peso_modelo": 1.0,
+  "combinacion_logit_mensual_sin_historial|peso_modelo": 1.0
+}

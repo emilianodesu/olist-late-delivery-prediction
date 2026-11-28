@@ -1,0 +1,17 @@
+variable,importancia
+hist_route_days,0.4249733211793874
+hist_state_rate,0.1874081802962131
+margin_route_days,0.15746537634345775
+margin_seller_days,0.053490600428374384
+customer_state_RJ,0.04864303945576002
+hist_seller_days,0.03744368659577447
+customer_state_MG,0.0197764578211624
+hist_seller_rate,0.016713599572076097
+customer_region_NE,0.01438113014302137
+customer_region_SE,0.01258469892108633
+approval_delay_hours,0.012438457815012245
+max_item_weight_g,0.005003127865893633
+primary_category_en_perfumery,0.004586910318377078
+total_freight,0.002082970527804078
+total_weight_g,0.0015519079994282215
+freight_ratio,0.0014565347171714457

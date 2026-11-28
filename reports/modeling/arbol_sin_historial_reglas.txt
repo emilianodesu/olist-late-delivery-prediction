@@ -1,0 +1,85 @@
+|--- customer_state_SP <= 0.500
+|   |--- customer_state_MG <= 0.500
+|   |   |--- promised_days_from_approval <= 1.042
+|   |   |   |--- customer_region_S <= 0.500
+|   |   |   |   |--- customer_region_CO <= 0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- customer_region_CO >  0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- customer_region_S >  0.500
+|   |   |   |   |--- customer_state_PR <= 0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- customer_state_PR >  0.500
+|   |   |   |   |   |--- class: 0
+|   |   |--- promised_days_from_approval >  1.042
+|   |   |   |--- promised_days_from_approval <= 1.724
+|   |   |   |   |--- customer_region_CO <= 0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- customer_region_CO >  0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- promised_days_from_approval >  1.724
+|   |   |   |   |--- total_freight <= 1.322
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- total_freight >  1.322
+|   |   |   |   |   |--- class: 0
+|   |--- customer_state_MG >  0.500
+|   |   |--- promised_days_from_approval <= -0.086
+|   |   |   |--- primary_seller_state_MG <= 0.500
+|   |   |   |   |--- promised_days_from_approval <= -0.370
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- promised_days_from_approval >  -0.370
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- primary_seller_state_MG >  0.500
+|   |   |   |   |--- total_freight <= 0.090
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- total_freight >  0.090
+|   |   |   |   |   |--- class: 0
+|   |   |--- promised_days_from_approval >  -0.086
+|   |   |   |--- promised_days_from_approval <= 0.637
+|   |   |   |   |--- primary_category_en_computers_accessories <= 0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- primary_category_en_computers_accessories >  0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- promised_days_from_approval >  0.637
+|   |   |   |   |--- freight_ratio <= -0.921
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- freight_ratio >  -0.921
+|   |   |   |   |   |--- class: 0
+|--- customer_state_SP >  0.500
+|   |--- promised_days_from_approval <= -0.086
+|   |   |--- total_freight <= -0.778
+|   |   |   |--- approval_delay_hours <= 0.870
+|   |   |   |   |--- total_price <= -0.926
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- total_price >  -0.926
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- approval_delay_hours >  0.870
+|   |   |   |   |--- promised_days_from_approval <= -1.025
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- promised_days_from_approval >  -1.025
+|   |   |   |   |   |--- class: 0
+|   |   |--- total_freight >  -0.778
+|   |   |   |--- primary_seller_state_RJ <= 0.500
+|   |   |   |   |--- promised_days_from_approval <= -0.681
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- promised_days_from_approval >  -0.681
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- primary_seller_state_RJ >  0.500
+|   |   |   |   |--- freight_ratio <= -0.681
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- freight_ratio >  -0.681
+|   |   |   |   |   |--- class: 1
+|   |--- promised_days_from_approval >  -0.086
+|   |   |--- total_price <= 2.046
+|   |   |   |--- promised_days_from_approval <= 0.528
+|   |   |   |   |--- total_price <= -0.376
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- total_price >  -0.376
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- promised_days_from_approval >  0.528
+|   |   |   |   |--- approval_delay_hours <= 1.304
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- approval_delay_hours >  1.304
+|   |   |   |   |   |--- class: 0
+|   |   |--- total_price >  2.046
+|   |   |   |--- class: 1

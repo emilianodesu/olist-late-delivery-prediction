@@ -1,0 +1,91 @@
+|--- hist_route_days <= -0.022
+|   |--- hist_state_rate <= 0.067
+|   |   |--- margin_seller_days <= -0.280
+|   |   |   |--- hist_seller_days <= 0.130
+|   |   |   |   |--- approval_delay_hours <= 1.394
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- approval_delay_hours >  1.394
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- hist_seller_days >  0.130
+|   |   |   |   |--- hist_state_rate <= -0.202
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_state_rate >  -0.202
+|   |   |   |   |   |--- class: 1
+|   |   |--- margin_seller_days >  -0.280
+|   |   |   |--- hist_seller_days <= -0.362
+|   |   |   |   |--- primary_category_en_perfumery <= 0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- primary_category_en_perfumery >  0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- hist_seller_days >  -0.362
+|   |   |   |   |--- max_item_weight_g <= 1.881
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- max_item_weight_g >  1.881
+|   |   |   |   |   |--- class: 0
+|   |--- hist_state_rate >  0.067
+|   |   |--- margin_seller_days <= -1.431
+|   |   |   |--- hist_route_days <= -1.061
+|   |   |   |   |--- class: 0
+|   |   |   |--- hist_route_days >  -1.061
+|   |   |   |   |--- total_weight_g <= -1.088
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- total_weight_g >  -1.088
+|   |   |   |   |   |--- class: 0
+|   |   |--- margin_seller_days >  -1.431
+|   |   |   |--- hist_route_days <= -1.076
+|   |   |   |   |--- total_freight <= -0.827
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- total_freight >  -0.827
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- hist_route_days >  -1.076
+|   |   |   |   |--- freight_ratio <= 1.694
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- freight_ratio >  1.694
+|   |   |   |   |   |--- class: 0
+|--- hist_route_days >  -0.022
+|   |--- margin_route_days <= -0.392
+|   |   |--- hist_route_days <= 0.735
+|   |   |   |--- hist_state_rate <= 0.078
+|   |   |   |   |--- hist_state_rate <= -0.591
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_state_rate >  -0.591
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- hist_state_rate >  0.078
+|   |   |   |   |--- hist_route_days <= 0.291
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_route_days >  0.291
+|   |   |   |   |   |--- class: 1
+|   |   |--- hist_route_days >  0.735
+|   |   |   |--- hist_route_days <= 1.031
+|   |   |   |   |--- customer_region_SE <= 0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- customer_region_SE >  0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- hist_route_days >  1.031
+|   |   |   |   |--- hist_route_days <= 1.902
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- hist_route_days >  1.902
+|   |   |   |   |   |--- class: 1
+|   |--- margin_route_days >  -0.392
+|   |   |--- hist_state_rate <= -0.168
+|   |   |   |--- customer_region_NE <= 0.500
+|   |   |   |   |--- hist_seller_rate <= -0.099
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_seller_rate >  -0.099
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- customer_region_NE >  0.500
+|   |   |   |   |--- margin_route_days <= 2.692
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- margin_route_days >  2.692
+|   |   |   |   |   |--- class: 0
+|   |   |--- hist_state_rate >  -0.168
+|   |   |   |--- customer_state_RJ <= 0.500
+|   |   |   |   |--- customer_state_MG <= 0.500
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- customer_state_MG >  0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- customer_state_RJ >  0.500
+|   |   |   |   |--- hist_state_rate <= 2.706
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- hist_state_rate >  2.706
+|   |   |   |   |   |--- class: 0
