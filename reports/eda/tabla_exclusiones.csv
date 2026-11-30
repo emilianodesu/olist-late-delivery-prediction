@@ -1,0 +1,9 @@
+motivo_exclusion,pedidos,pct_excluidos,pct_total_pedidos
+excl_not_delivered_status,2188,71.8083,2.2003
+excl_no_items,629,20.6433,0.6325
+excl_not_approved,160,5.2511,0.1609
+excl_impossible_seq_delivered_before_approved,61,2.002,0.0613
+excl_missing_delivery_date,8,0.2626,0.008
+excl_impossible_seq_estimated_before_approved,1,0.0328,0.001
+excl_missing_estimated_date,0,0.0,0.0
+excl_impossible_seq_approved_before_purchase,0,0.0,0.0

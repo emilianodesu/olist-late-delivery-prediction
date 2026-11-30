@@ -1,0 +1,136 @@
+{
+  "sin_historial": {
+    "numeric": [
+      "promised_days_from_approval",
+      "approval_delay_hours",
+      "item_count",
+      "distinct_product_count",
+      "seller_count",
+      "total_price",
+      "total_freight",
+      "freight_ratio",
+      "total_weight_g",
+      "total_volume_cm3",
+      "distinct_seller_state_count"
+    ],
+    "categorical": [
+      "is_multi_seller",
+      "is_interstate",
+      "customer_region",
+      "customer_state",
+      "primary_seller_state",
+      "primary_category_en",
+      "route_state_pair"
+    ]
+  },
+  "historial_pit": {
+    "numeric": [
+      "promised_days_from_approval",
+      "approval_delay_hours",
+      "item_count",
+      "distinct_product_count",
+      "seller_count",
+      "total_price",
+      "total_freight",
+      "freight_ratio",
+      "total_weight_g",
+      "total_volume_cm3",
+      "distinct_seller_state_count",
+      "hist_seller_rate",
+      "hist_seller_missing",
+      "hist_route_rate",
+      "hist_route_missing",
+      "hist_state_rate",
+      "hist_route_days",
+      "hist_seller_days",
+      "margin_route_days",
+      "margin_seller_days"
+    ],
+    "categorical": [
+      "is_multi_seller",
+      "is_interstate",
+      "customer_region",
+      "customer_state",
+      "primary_seller_state",
+      "primary_category_en",
+      "route_state_pair"
+    ]
+  },
+  "reciente_eda": {
+    "numeric": [
+      "promised_days_from_approval",
+      "approval_delay_hours",
+      "item_count",
+      "distinct_product_count",
+      "seller_count",
+      "total_price",
+      "total_freight",
+      "freight_ratio",
+      "total_weight_g",
+      "total_volume_cm3",
+      "distinct_seller_state_count",
+      "seller_pending",
+      "seller_pending_ratio",
+      "recent_global_rate_w14",
+      "recent_state_rate_w14",
+      "volume_ratio_7_28",
+      "promised_days_rel_route",
+      "promised_days_rel_seller",
+      "density_g_per_cm3",
+      "is_weekend_approval",
+      "approval_hour"
+    ],
+    "categorical": [
+      "is_multi_seller",
+      "is_interstate",
+      "customer_region",
+      "customer_state",
+      "primary_seller_state",
+      "primary_category_en",
+      "route_state_pair"
+    ]
+  },
+  "completo_eda": {
+    "numeric": [
+      "promised_days_from_approval",
+      "approval_delay_hours",
+      "item_count",
+      "distinct_product_count",
+      "seller_count",
+      "total_price",
+      "total_freight",
+      "freight_ratio",
+      "total_weight_g",
+      "total_volume_cm3",
+      "distinct_seller_state_count",
+      "hist_seller_rate",
+      "hist_seller_missing",
+      "hist_route_rate",
+      "hist_route_missing",
+      "hist_state_rate",
+      "hist_route_days",
+      "hist_seller_days",
+      "margin_route_days",
+      "margin_seller_days",
+      "seller_pending",
+      "seller_pending_ratio",
+      "recent_global_rate_w14",
+      "recent_state_rate_w14",
+      "volume_ratio_7_28",
+      "promised_days_rel_route",
+      "promised_days_rel_seller",
+      "density_g_per_cm3",
+      "is_weekend_approval",
+      "approval_hour"
+    ],
+    "categorical": [
+      "is_multi_seller",
+      "is_interstate",
+      "customer_region",
+      "customer_state",
+      "primary_seller_state",
+      "primary_category_en",
+      "route_state_pair"
+    ]
+  }
+}

@@ -1,10 +1,21 @@
-# Olist Data Warehouse (Equipo 10)
+# Predicción Temprana de Entregas Tardías en Olist (Equipo 10)
 
-Data Warehouse reproducible de Olist construido en **PostgreSQL 16** (`postgres:16-alpine` con Docker Compose) siguiendo arquitectura Medallón (**Bronze → Silver → Gold**), para el proyecto final del Equipo 10 (*Predicción temprana de entregas tardías en Olist*).
+Proyecto final de **Minería de Datos** (UNAM · IIMAS · Licenciatura en Ciencia de Datos, Semestre 2027-2) desarrollado bajo la metodología **CRISP-DM**. Integra un **Data Warehouse reproducible en PostgreSQL 16** (arquitectura Medallón **Bronze → Silver → Gold**), análisis exploratorio y preparación de variables *point-in-time* (PIT) sin fuga de datos, modelado con **validación temporal expansiva (7 folds)** y curvas de **sesgo–varianza**, simulación diaria al 10 %, explicabilidad con **Linear SHAP exacto** y artículo técnico en LaTeX.
+
+### Mapa CRISP-DM del Repositorio
+
+| Fase CRISP-DM | Entregable principal en el repositorio |
+| :--- | :--- |
+| **1. Comprensión del Negocio** | Propuesta, problema de cuota diaria al 10 % y artículo (`article/articulo_olist_equipo10.pdf`) |
+| **2. Comprensión de los Datos** | `notebooks/01_exploracion_y_preparacion.ipynb`, `docs/eda.md`, `docs/data_dictionary.md`, `reports/eda/` |
+| **3. Preparación de los Datos** | DW Medallón (`sql/`, `scripts/run_pipeline.py`), `scripts/build_features.py`, `notebooks/01_exploracion_y_preparacion.ipynb` (`data/features/orders_prepared_crisp.parquet`, `reports/prep/`) |
+| **4. Modelado** | `scripts/train_models.py`, `docs/modeling.md`, `notebooks/02_modelado_evaluacion_y_explicabilidad.ipynb` (`reports/modeling/`, `reports/modeling_crisp/`) |
+| **5. Evaluación y Explicabilidad** | Simulación diaria 10 %, curvas ROC/PR, matrices de confusión, lectura OLAP y Linear SHAP en `notebooks/02_modelado_evaluacion_y_explicabilidad.ipynb` (`reports/eval_crisp/`) |
+| **6. Despliegue y Reporte** | Artículo LaTeX CRISP-DM (`article/articulo_olist_equipo10.tex` y `article/articulo_olist_equipo10.pdf`) y guía reproducible |
 
 ---
 
-## 1. Arquitectura y Estructura del Repositorio
+## 1. Arquitectura y Estructura del Repositorio (Data Warehouse)
 
 - **Bronze (`bronze`):** 6 tablas crudas en `TEXT` cargadas idempotentemente (`TRUNCATE` + `COPY ... FROM STDIN`) más `bronze.ingestion_log` (conteos verificados y hash SHA-256).
 - **Silver (`silver`):** 6 tablas tipificadas y normalizadas con PKs, FKs, traducción de categorías (`'unknown'` de respaldo) y `silver.order_audit` (cobertura del 100 % de pedidos y 9 niveles jerárquicos de exclusión).

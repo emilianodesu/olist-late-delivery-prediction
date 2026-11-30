@@ -1,0 +1,9 @@
+hallazgo,capa_etapa,evidencia_cuantitativa,decision_tomada
+Pedidos sin entrega confirmada (status != delivered),Silver / DW (Etapa 1–3),"2,188 pedidos excluidos del universo supervisado",Excluir del entrenamiento y evaluación por ausencia de etiqueta is_late
+Pedidos sin renglones de artículos asociados,Silver / DW (Etapa 1–3),629 pedidos sin ítems en order_items,"Excluir por imposibilidad de calcular peso, volumen, flete y vendedor"
+Pedidos entregados sin marca temporal de aprobación,Silver / DW (Etapa 1–3),160 pedidos con order_approved_at nulo,Excluir para preservar el corte temporal exacto al aprobar el pago
+Inconsistencia temporal: entrega anterior a aprobación,Silver / DW (Etapa 1–3),61 pedidos con order_delivered_customer_date < order_approved_at,Excluir por anomalía cronológica incompatible con la predicción temprana
+Anomalías en marca de entrega al transportista,Silver / DW (Etapa 1–3),"1,313 registros con inconsistencias en delivered_carrier_date",Retener pedidos pero excluir la columna como predictor por ocurrir post-aprobación
+Colinealidad extrema en variables monetarias y de peso,Preparación / EDA (Etapa 3),r = 0.9898 (total_order_value vs. total_price); r = 0.9827 (max_item_weight_g vs. total_weight_g),Eliminar total_order_value y max_item_weight_g de los conjuntos de modelado
+Variable tipo reloj global con riesgo de deriva temporal,Modelado (Etapa 4),recent_global_rate_w14 refleja la tasa global del mes reciente más que riesgo relativo diario,Excluir explícitamente recent_global_rate_w14 de todos los conjuntos evaluados
+Extremos en saturación del vendedor que disparan falsas alarmas,Explicabilidad SHAP (Etapa 5),"seller_pending_ratio = 6.0000 aporta +4.8378 al log-odds en caso FP (prob = 0.9498, delay = -14d)",Documentar para winsorización / transformación log1p en la siguiente iteración operativa
