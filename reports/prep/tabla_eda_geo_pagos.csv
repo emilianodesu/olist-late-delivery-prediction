@@ -1,0 +1,17 @@
+variable,etiqueta,tramo,pedidos,tardios,tasa_retraso_pct
+distance_km,Q1,"(-0.001, 117.352]",19279,878,4.55417812127185
+distance_km,Q2,"(117.352, 348.466]",19279,1122,5.819803931739198
+distance_km,Q3,"(348.466, 531.753]",19278,1271,6.5930075733997295
+distance_km,Q4,"(531.753, 877.313]",19279,1393,7.225478499922196
+distance_km,Q5,"(877.313, 3398.49]",19279,1868,9.68929923751232
+required_speed_km_per_day,Q1,"(-0.001, 6.77]",19280,735,3.812240663900415
+required_speed_km_per_day,Q2,"(6.77, 15.083]",19278,972,5.042016806722689
+required_speed_km_per_day,Q3,"(15.083, 22.543]",19278,1367,7.090984541964934
+required_speed_km_per_day,Q4,"(22.543, 34.955]",19279,1412,7.324031329425799
+required_speed_km_per_day,Q5,"(34.955, 426.701]",19279,2046,10.612583640230303
+is_same_city,Distinta ciudad (0),0,91459,6320,6.910200198996272
+is_same_city,Misma ciudad (1),1,4935,212,4.295845997973657
+primary_payment_type,Tarjeta crédito,credit_card,72745,4868,6.691868856966114
+primary_payment_type,Boleto,boleto,19156,1405,7.33451660054291
+primary_payment_type,Voucher,voucher,3016,180,5.968169761273209
+primary_payment_type,Tarjeta débito,debit_card,1476,78,5.284552845528456

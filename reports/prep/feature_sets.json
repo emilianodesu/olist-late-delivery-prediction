@@ -132,5 +132,88 @@
       "primary_category_en",
       "route_state_pair"
     ]
+  },
+  "geo_reciente_eda": {
+    "numeric": [
+      "promised_days_from_approval",
+      "approval_delay_hours",
+      "item_count",
+      "distinct_product_count",
+      "seller_count",
+      "total_price",
+      "total_freight",
+      "freight_ratio",
+      "total_weight_g",
+      "total_volume_cm3",
+      "distinct_seller_state_count",
+      "seller_pending",
+      "seller_pending_ratio",
+      "recent_state_rate_w14",
+      "volume_ratio_7_28",
+      "promised_days_rel_route",
+      "promised_days_rel_seller",
+      "density_g_per_cm3",
+      "is_weekend_approval",
+      "approval_hour",
+      "distance_km",
+      "required_speed_km_per_day",
+      "distance_rel_route",
+      "zip_prefix_abs_diff",
+      "is_same_city",
+      "is_same_zip3"
+    ],
+    "categorical": [
+      "is_multi_seller",
+      "is_interstate",
+      "customer_region",
+      "customer_state",
+      "primary_seller_state",
+      "primary_category_en",
+      "route_state_pair"
+    ]
+  },
+  "geo_pagos_eda": {
+    "numeric": [
+      "promised_days_from_approval",
+      "approval_delay_hours",
+      "item_count",
+      "distinct_product_count",
+      "seller_count",
+      "total_price",
+      "total_freight",
+      "freight_ratio",
+      "total_weight_g",
+      "total_volume_cm3",
+      "distinct_seller_state_count",
+      "seller_pending",
+      "seller_pending_ratio",
+      "recent_state_rate_w14",
+      "volume_ratio_7_28",
+      "promised_days_rel_route",
+      "promised_days_rel_seller",
+      "density_g_per_cm3",
+      "is_weekend_approval",
+      "approval_hour",
+      "distance_km",
+      "required_speed_km_per_day",
+      "distance_rel_route",
+      "zip_prefix_abs_diff",
+      "is_same_city",
+      "is_same_zip3",
+      "payment_count",
+      "payment_installments_max",
+      "has_voucher",
+      "is_boleto"
+    ],
+    "categorical": [
+      "is_multi_seller",
+      "is_interstate",
+      "customer_region",
+      "customer_state",
+      "primary_seller_state",
+      "primary_category_en",
+      "route_state_pair",
+      "primary_payment_type"
+    ]
   }
 }

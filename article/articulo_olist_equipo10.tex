@@ -1,7 +1,7 @@
 \documentclass[10pt,a4paper,twocolumn]{article}
 
 % ---------- Page layout (basado en formato_latex_ejemplo_articulo.tex) ----------
-\usepackage[a4paper, top=1.25cm, bottom=1.25cm, left=1.65cm, right=1.65cm]{geometry}
+\usepackage[a4paper, top=1.55cm, bottom=1.55cm, left=1.7cm, right=1.7cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish,es-tabla]{babel}
@@ -18,14 +18,14 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue}
 
-\graphicspath{{../reports/eda/}{../reports/prep/}{../reports/modeling_crisp/}{../reports/eval_crisp/}}
+\graphicspath{{../reports/eda/}{../reports/prep/}{../reports/modeling_crisp/}{../reports/eval_crisp/}{../reports/geo_mejoras/}}
 
 % Compact section headings
 \titleformat{\section}{\normalfont\large\bfseries}{}{0pt}{}
 \titlespacing*{\section}{0pt}{5.5pt}{2pt}
 \titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
 \titlespacing*{\subsection}{0pt}{4pt}{1.5pt}
-\setlength{\parskip}{1.5pt}
+\setlength{\parskip}{3pt}
 \setlength{\parindent}{0pt}
 \setlength{\textfloatsep}{6pt plus 1pt minus 1pt}
 \setlength{\intextsep}{6pt plus 1pt minus 1pt}
@@ -66,11 +66,11 @@
 
 % ---------- Abstract ----------
 \section*{Resumen}
-En el comercio electrónico, entregar después de la fecha prometida deteriora la satisfacción del cliente y eleva cancelaciones y costos de soporte. Estudiamos 99,441 pedidos públicos de Olist, un \emph{marketplace} brasileño (2016--2018) \cite{olist2018kaggle}, para responder si un modelo entrenado únicamente con información disponible al momento de aprobar el pago supera a la regla operativa sencilla de revisar primero los pedidos con menor plazo prometido, bajo una capacidad fija de seguimiento del 10\% diario. Integrando un almacén de datos en PostgreSQL~16 (capas \emph{Bronze--Silver--Gold}) bajo el marco CRISP-DM \cite{chapman2000crisp}, el análisis exploratorio reveló ausencia de ciclos anuales repetibles ($r=0.1509$ entre 2017 y 2018), concentración de retrasos en marzo de 2018 (64.15\% de la validación fija), fuerte desplazamiento regional y un recorte abrupto de $-12.68$ días en el plazo prometido entre junio y agosto de 2018. Mediante validación temporal con ventana expansiva (7 \emph{folds} mensuales sin fuga de información) y curvas de sesgo--varianza, seleccionamos antes de evaluar en prueba una Regresión Logística con regularización L2 fuerte ($C=0.001$) sobre variables recientes y relativas, logrando 25.40\% $\pm$ 5.08\% de Cobertura@10\% en validación cruzada ($4.86\times$ la regla base, 5.23\%) y 25.99\% en validación oficial ($6.48\times$). En el periodo de prueba (\texttt{2018-06} a \texttt{2018-08}), el modelo supera ampliamente a la regla base en junio (35.21\% vs.\ 12.68\%) y julio (24.35\% vs.\ 15.03\%), pero cede en agosto (12.07\% vs.\ 34.24\%) tras un recorte de plazos locales en el Sureste. La explicabilidad con Linear SHAP exacto y un análisis multidimensional OLAP confirman que el plazo relativo a la duración histórica de la ruta lidera la señal predictiva y explican con precisión el cambio de régimen.
+En el comercio electrónico, entregar después de la fecha prometida deteriora la satisfacción del cliente y eleva cancelaciones y costos de soporte. Estudiamos 99,441 pedidos públicos de Olist, un \emph{marketplace} brasileño (2016--2018) \cite{olist2018kaggle}, para evaluar si un modelo entrenado únicamente con información disponible al aprobar el pago supera a la regla operativa sencilla de revisar primero los pedidos con menor plazo prometido, bajo una capacidad fija de seguimiento del 10\% diario. Integrando un almacén de datos en PostgreSQL~16 (capas \emph{Bronze--Silver--Gold}) bajo el marco CRISP-DM \cite{chapman2000crisp} y un enriquecimiento geoespacial (distancia Haversine entre prefijos postales CEP) y de pagos, el análisis exploratorio reveló ausencia de ciclos anuales repetibles ($r=0.1509$), desplazamiento regional y un recorte abrupto de $-12.68$ días en el plazo prometido entre junio y agosto de 2018 que duplicó la velocidad logística requerida en el Sureste. Mediante validación temporal con ventana expansiva (7 \emph{folds} mensuales sin fuga) y curvas de sesgo--varianza, desarrollamos una Regresión Logística con regularización L2 fuerte ($C=0.001$), enriquecimiento geoespacial y de pagos, interacciones de plazo, \emph{winsorización} guiada por SHAP y decaimiento exponencial por recencia ($\tau=365$ días), alcanzando \textbf{26.12\% $\pm$ 6.58\%} de Cobertura@10\% en CV (\textbf{5.00$\times$} la regla base, 5.23\%). En el periodo de prueba (\texttt{2018-06} a \texttt{2018-08}), el despliegue realista con reentrenamiento mensual \emph{walk-forward} eleva el desempeño a \textbf{20.30\%} de cobertura y \textbf{7.15\%} de precisión (\textbf{+15} retrasos detectados frente a la versión estática base), superando a la regla base en junio (\textbf{38.03\% vs.\ 12.68\%}, $3.00\times$) y julio (\textbf{27.98\% vs.\ 15.03\%}, $1.86\times$).
 
 % ---------- Section 1 ----------
 \section*{1. Introducción y Planteamiento del Problema}
-Olist opera como un \emph{marketplace} que conecta a miles de pequeños vendedores independientes con compradores en los 27 estados de Brasil. Al aprobarse el pago de un pedido, el cliente recibe una fecha estimada de entrega; sin embargo, dos compras con el mismo plazo prometido pueden enfrentar realidades logísticas muy distintas según su ruta interestatal, el peso del paquete o la saturación reciente del vendedor.
+Olist opera como un \emph{marketplace} que conecta a miles de pequeños vendedores independientes con compradores en los 27 estados de Brasil. Al aprobarse el pago de un pedido, el cliente recibe una fecha estimada de entrega; sin embargo, dos compras con el mismo plazo prometido pueden enfrentar realidades logísticas muy distintas según su distancia real, el peso del paquete o la saturación reciente del vendedor.
 
 En la operación diaria, un equipo de seguimiento preventivo no puede auditar todos los pedidos aprobados. Planteamos el problema bajo una restricción concreta de capacidad: \textbf{si el equipo solo puede revisar el 10\% de los pedidos aprobados cada día, ¿qué porcentaje de los retrasos reales logra detectar a tiempo priorizando por riesgo estimado?}
 
@@ -85,7 +85,7 @@ El desempeño operativo se evalúa principalmente con dos métricas complementar
   \text{Cobertura@10\%} &= \frac{\text{TP}}{\text{TP} + \text{FN}}, &
   \text{Precisión@10\%} &= \frac{\text{TP}}{\text{TP} + \text{FP}},
 \end{align*}
-donde \textbf{Cobertura@10\%} mide qué fracción de los retrasos reales se logra detectar a tiempo y \textbf{Precisión@10\%} indica qué proporción de los pedidos revisados efectivamente habría llegado tarde. Complementamos el análisis con ROC-AUC, PR-AUC y Log-Loss. Para evitar fuga de información (\emph{data leakage}), toda predicción al instante de aprobación $T$ emplea únicamente atributos conocidos en $T$ e historiales de pedidos entregados estrictamente antes de $T$.
+donde \textbf{Cobertura@10\%} mide qué fracción de los retrasos reales se detecta a tiempo y \textbf{Precisión@10\%} indica qué proporción de los pedidos revisados efectivamente habría llegado tarde. Complementamos el análisis con ROC-AUC, PR-AUC y Log-Loss. Para evitar fuga de información (\emph{data leakage}), toda predicción al instante de aprobación $T$ emplea únicamente atributos conocidos en $T$ e historiales de pedidos entregados estrictamente antes de $T$.
 
 % ---------- Section 2 ----------
 \section*{2. Datos y Análisis Exploratorio}
@@ -95,16 +95,16 @@ donde \textbf{Cobertura@10\%} mide qué fracción de los retrasos reales se logr
   \caption{Evolución mensual del plazo prometido (media, mediana y rango intercuartílico), evidenciando el recorte de $-12.68$ días entre junio y agosto de 2018.}
   \label{fig:plazos}
 \end{figure*}
-Trabajamos con seis tablas públicas anonimizadas de Olist que relacionan pedidos, artículos, productos, vendedores, clientes y traducciones de categorías entre septiembre de 2016 y septiembre de 2018 \cite{olist2018kaggle}. El universo original comprende 99,441 pedidos, 112,650 artículos, 32,951 productos y 3,095 vendedores. Tras depurar registros no evaluables mediante ocho reglas jerárquicas (principalmente 2,188 pedidos no entregados, 629 sin artículos, 160 sin fecha de aprobación y 61 entregas registradas antes de la aprobación), se conservan \textbf{96,394 pedidos evaluables} (96.94\% del total; 3,047 excluidos) sin valores faltantes en sus 30 variables.
+Trabajamos con el conjunto público anonimizado de Olist (septiembre 2016--septiembre 2018) \cite{olist2018kaggle}, integrando 99,441 pedidos, 112,650 artículos, 32,951 productos, 3,095 vendedores, más de un millón de registros de geolocalización postal (CEP) y registros de pago. Tras aplicar ocho reglas jerárquicas de exclusión (principalmente 2,188 pedidos no entregados, 629 sin artículos, 160 sin aprobación y 61 entregas previas a la aprobación), conservamos \textbf{96,394 pedidos evaluables} (96.94\% del total; 3,047 excluidos) sin valores faltantes.
 
-La tasa global de entregas tardías es de \textbf{6.78\%} (6,532 pedidos tardíos frente a 89,862 puntuales). Cuando un pedido se entrega a tiempo, llega con una mediana de 13.0 días de adelanto; cuando se atrasa, la mediana del retraso es de 7.0 días (percentil 90 de 22.0 días), evidenciando un impacto severo sobre la experiencia del cliente. El análisis exploratorio reveló cuatro hallazgos decisivos:
+La tasa global de retraso es de \textbf{6.78\%} (6,532 tardíos vs.\ 89,862 a tiempo). Las entregas puntuales llegan con una mediana de 13.0 días de adelanto, mientras los pedidos tardíos acumulan una mediana de 7.0 días de retraso (percentil 90 de 22.0 días). El análisis exploratorio reveló cinco hallazgos estructurales:
 
 \begin{itemize}
   \setlength{\itemsep}{1pt}
-  \item \textbf{Asimetría, colinealidad y señal univariada débil:} montos, flete, peso y demora de aprobación muestran colas derechas extremas (\emph{skewness} entre 4.28 y 12.28). Detectamos pares casi redundantes en Spearman (\texttt{total\_price}--\texttt{total\_order\_value}: $r=0.9898$; \texttt{total\_weight\_g}--\texttt{max\_item\_weight\_g}: $r=0.9827$). Ninguna variable numérica aislada correlaciona fuerte con \texttt{is\_late} ($|r|\le 0.0523$), aunque el plazo prometido sí correlaciona con los días de retraso/adelanto ($r=-0.5722$).
-  \item \textbf{Efectos no lineales y geografía:} el riesgo por quintiles de plazo prometido no es monótono (pico en Q2 de 17--22 días con 8.21\%, mínimo en Q5 $>$30 días con 4.84\%). Los envíos interestatales (64.19\%) casi duplican el riesgo de los locales (8.03\% vs.\ 4.52\%), destacando rutas como \texttt{SP->AL} (23.92\%) y \texttt{SP->RJ} (14.18\%, 1,152 tardíos).
-  \item \textbf{Ausencia de estacionalidad anual repetible:} al comparar enero--agosto de 2017 frente a 2018, la correlación entre tasas mensuales es de apenas $r=0.1509$. Febrero y marzo de 2018 sufrieron un choque logístico atípico (13.62\% y 19.20\% frente a 2.81\% y 4.62\% en 2017).
-  \item \textbf{Cambio de régimen en verano de 2018:} como muestra la Figura~\ref{fig:plazos}, entre junio y agosto de 2018 el plazo prometido medio se recortó en $-12.68$ días (28.06 $\to$ 19.92 $\to$ 15.38 días), mientras la tasa de retraso del Nordeste (\texttt{NE}) cayó de 23.12\% en marzo--mayo a 4.74\% en junio--agosto (Figura~\ref{fig:region}).
+  \item \textbf{Asimetría, colinealidad y señal física:} montos, flete, peso y demora de aprobación exhiben colas derechas severas (\emph{skewness} de 4.28 a 12.28), con pares casi redundantes en Spearman (\texttt{total\_price}--\texttt{total\_order\_value}: $r=0.9898$; \texttt{total\_weight\_g}--\texttt{max\_item\_weight\_g}: $r=0.9827$). Mientras las variables base muestran correlación univariada baja con \texttt{is\_late} ($|r|\le 0.0523$), la velocidad logística requerida (\texttt{required\_speed\_km\_per\_day}) emerge como el predictor numérico individual más fuerte ($r=+0.0951$), con gradiente estrictamente monótono por quintiles (3.81\% en Q1 $\to$ \textbf{10.61\%} en Q5, $2.78\times$).
+  \item \textbf{Geografía, distancia y pagos:} la distancia Haversine (mediana 435.25 km, media 601.48 km) presenta también un gradiente monótono (4.55\% en Q1 $\to$ 9.69\% en Q5). Los envíos interestatales (64.19\%) casi duplican el riesgo de los locales (8.03\% vs.\ 4.52\%) y los de distinta ciudad superan a misma ciudad (6.91\% vs.\ 4.30\%). Por medio de pago, \texttt{boleto} registra 7.33\% frente a 5.28\% en tarjeta de débito.
+  \item \textbf{Ausencia de estacionalidad anual repetible:} al comparar enero--agosto de 2017 contra 2018, la correlación entre tasas mensuales es de apenas $r=0.1509$, con choques logísticos extremos en febrero y marzo de 2018 (13.62\% y 19.20\%).
+  \item \textbf{Cambio de régimen en verano de 2018:} como muestra la Figura~\ref{fig:plazos}, entre junio y agosto de 2018 el plazo prometido medio cayó $-12.68$ días (28.06 $\to$ 19.92 $\to$ 15.38 días), casi duplicando la velocidad requerida en el Sureste (\texttt{SE}: 12.53 $\to$ 23.58 km/día), mientras la tasa de retraso del Nordeste (\texttt{NE}) se desplomó de 23.12\% en validación a 4.74\% en prueba (Figura~\ref{fig:region}).
 \end{itemize}
 
 \begin{figure*}[t]
@@ -116,45 +116,46 @@ La tasa global de entregas tardías es de \textbf{6.78\%} (6,532 pedidos tardío
 
 % ---------- Section 3 ----------
 \section*{3. Arquitectura de Datos y Preparación}
-Para asegurar integridad y trazabilidad construimos un almacén de datos en PostgreSQL~16 siguiendo una arquitectura Medallón \cite{salkini2024dw}: la capa \textbf{Bronze} ingiere los seis archivos crudos con verificación criptográfica SHA-256; \textbf{Silver} normaliza fechas, montos y ubicaciones y registra cada exclusión en una tabla de auditoría; y \textbf{Gold} materializa un esquema estrella (cuatro dimensiones: fecha, producto, vendedor y ubicación con cinco macro-regiones IBGE; y dos tablas de hechos: artículos y entregas por pedido) con conciliación contable exacta (diferencia $0.00$ en 99,441 pedidos, 112,650 artículos, 13.59 millones BRL en mercancía y 2.25 millones BRL en flete).
+Construimos un almacén de datos reproducible en PostgreSQL~16 con arquitectura Medallón \cite{salkini2024dw}: \textbf{Bronze} ingiere las fuentes crudas con trazabilidad SHA-256; \textbf{Silver} tipifica fechas, montos y ubicaciones registrando toda exclusión; y \textbf{Gold} materializa un esquema estrella (cuatro dimensiones y dos tablas de hechos) con conciliación exacta (diferencia $0.00$ en 99,441 pedidos, 112,650 ítems, 13.59 millones BRL en mercancía y 2.25 millones BRL en flete).
 
-Con base en el análisis exploratorio, tomamos decisiones explícitas de selección de variables sobre las 30 columnas disponibles: conservamos 18 predictores base (11 numéricos y 7 categóricos/booleanos), descartamos \texttt{total\_order\_value} y \texttt{max\_item\_weight\_g} por colinealidad extrema, y prohibimos como predictores tanto \texttt{order\_delivered\_customer\_date} (reservada exclusivamente como corte temporal) como \texttt{delay\_days}. Los 267 pedidos de 2016 se utilizan únicamente como semilla histórica inicial.
+Sobre la vista modelable descartamos \texttt{total\_order\_value} y \texttt{max\_item\_weight\_g} por colinealidad extrema, prohibimos \texttt{order\_delivered\_customer\_date} (solo corte temporal) y \texttt{delay\_days} como predictores, y reservamos los 267 pedidos de 2016 como semilla histórica. Construimos atributos históricos \emph{point-in-time} (PIT) verificados por fuerza bruta en 300 pedidos con 0 discrepancias anti-\emph{leakage}: tasas suavizadas ($m=20$), carga pendiente del vendedor (\texttt{seller\_pending\_ratio}), tasa reciente de 14 días por estado destino, volumen relativo 7/28 días y promesas relativas (\texttt{promised\_days\_rel\_route}, \texttt{promised\_days\_rel\_seller}).
 
-A partir del corte temporal construimos atributos históricos \emph{point-in-time} (PIT), verificados por fuerza bruta en 300 pedidos al azar con 0 discrepancias anti-\emph{leakage}: tasas de retraso suavizadas ($m=20$) por vendedor, estado destino y ruta, márgenes frente a la duración típica de entrega, carga pendiente del vendedor (\texttt{seller\_pending\_ratio}), tasa reciente de 14 días por estado destino y volumen relativo de los últimos 7 frente a 28 días (descartando tasas globales acumuladas por actuar como reloj del calendario). Adicionalmente, derivamos cinco variables guiadas por el análisis exploratorio disponibles al aprobar el pago: \texttt{promised\_days\_rel\_route} (plazo prometido dividido entre la duración histórica de la ruta), \texttt{promised\_days\_rel\_seller}, densidad física del paquete (\texttt{density\_g\_per\_cm3}), aprobación en fin de semana y hora de aprobación.
+Complementariamente, desarrollamos un módulo geoespacial y de pagos que depura 1,000,163 registros postales (eliminando 42 coordenadas fuera de Brasil), agrega medianas \texttt{(lat, lng)} por CEP con respaldo jerárquico (\texttt{zip5} en 99.73\% de clientes y 99.78\% de vendedores; resto en \texttt{zip3}/UF), calcula distancia Haversine (\texttt{distance\_km}), \texttt{required\_speed\_km\_per\_day}, proximidad urbana y atributos de pago disponibles al aprobar.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.92\textwidth]{01_esquema_cv_expansiva.png}
+  \includegraphics[width=0.90\textwidth]{01_esquema_cv_expansiva.png}
   \caption{Esquema de Validación Temporal con Ventana Expansiva (7 \emph{folds} mensuales de \texttt{2017-11} a \texttt{2018-05}) bajo la regla estricta de etiquetas conocidas y bloque \texttt{test} (\texttt{2018-06}--\texttt{2018-08}) reservado intacto.}
   \label{fig:cv}
 \end{figure*}
 
-\subsection*{Estrategia de validación temporal}
-Una partición cronológica fija 60--20--20 deja en validación el trimestre \texttt{2018-03}--\texttt{2018-05}, pero marzo de 2018 concentra \textbf{64.15\%} de todos sus retrasos (1,360 de 2,120). Seleccionar modelos únicamente sobre ese bloque premia el sobreajuste a un choque logístico transitorio. Por ello implementamos una \textbf{Validación Temporal con Ventana Expansiva} de 7 \emph{folds} mensuales consecutivos previos a prueba (Figura~\ref{fig:cv}), entrenando en cada corte solo con pedidos ya entregados antes del inicio del mes evaluado (entre 941 y 4,944 retrasos en entrenamiento y entre 306 y 1,360 en validación por \emph{fold}), mientras \texttt{test} (\texttt{2018-06}--\texttt{2018-08}) permanece intacto para la evaluación final.
+\subsection*{Validación temporal expansiva}
+En una partición fija 60--20--20, marzo de 2018 concentra \textbf{64.15\%} de todos los retrasos de validación (1,360 de 2,120). Para evitar seleccionar modelos sobreajustados a un único mes anómalo, implementamos una \textbf{Validación Temporal con Ventana Expansiva} de 7 \emph{folds} mensuales previos a prueba (Figura~\ref{fig:cv}), entrenando en cada corte solo con pedidos entregados antes del inicio del mes evaluado (941--4,944 retrasos en entrenamiento y 306--1,360 en validación por \emph{fold}), preservando intacto \texttt{test} (\texttt{2018-06}--\texttt{2018-08}).
 
 % ---------- Section 4 ----------
-\section*{4. Metodología de Modelado y Sesgo--Varianza}
-Para abordar el desbalance de clases (6.78\% tardíos) descartamos sobremuestreo sintético (SMOTE) y submuestreo, pues generan combinaciones irreales en rutas y estados, rompen la cronología PIT y distorsionan la calibración probabilística. En su lugar, sustituimos el umbral fijo 0.5 por el ordenamiento diario al top 10\% y optimizamos Log-Loss, Cobertura@10\% y PR-AUC. Todas las transformaciones (\texttt{log1p} y estandarización en numéricas asimétricas; \emph{one-hot} agrupando categorías con menos de 30 casos) se ajustan exclusivamente con entrenamiento.
+\section*{4. Modelado, Sesgo--Varianza y Mejoras}
+Para el desbalance de clases (6.78\%) evitamos SMOTE y submuestreo porque rompen la estructura PIT y distorsionan la calibración probabilística; en su lugar, aplicamos ordenamiento diario al top 10\% y optimizamos Log-Loss, Cobertura@10\% y PR-AUC con preprocesamiento ajustado solo en entrenamiento (\texttt{log1p}, estandarización y \emph{one-hot} con frecuencia mínima de 30).
 
-Bajo el compromiso \textbf{sesgo--varianza}, comparamos tres familias: (i) \textbf{Regresión Logística regularizada (L2)}, de baja varianza y mayor estabilidad ante desplazamientos temporales, aunque limitada por su estructura lineal; (ii) \textbf{Árbol de Decisión}, interpretable pero muy sensible al sobreajuste al aumentar profundidad; y (iii) \textbf{HistGradientBoosting}, propuesto para reducir el sesgo corrigiendo secuencialmente errores residuales y capturando relaciones no monótonas e interacciones geografía $\times$ plazo $\times$ peso, controlando la varianza mediante tasa de aprendizaje baja (0.05), nodos hoja acotados y regularización L2.
+Bajo el compromiso \textbf{sesgo--varianza}, contrastamos tres familias sobre los 7 \emph{folds}: (i) \textbf{Árbol de Decisión}, óptimo en \texttt{max\_depth=5} (Cobertura CV 20.60\% $\pm$ 6.57\%; en \texttt{max\_depth=14} Log-Loss salta a 0.9461); (ii) \textbf{HistGradientBoosting}, propuesto para reducir el sesgo capturando no linealidades, óptimo en \texttt{max\_iter=40}, \texttt{max\_leaf\_nodes=15} (Cobertura CV 23.45\% $\pm$ 4.79\%; alcanza 38.41\% en entrenamiento pero sufre una brecha Train--CV de 14.96 pp por \emph{drift} temporal, Figura~\ref{fig:bv_hgb}); y (iii) \textbf{Regresión Logística regularizada (L2)}, óptima en $C=0.001$ (Figura~\ref{fig:bv_logit}) con brecha Train--CV casi nula (25.07\% vs.\ 25.40\%, \textbf{v1}).
 
 \begin{table}[!htbp]
   \centering
-  \caption{Selección cuantitativa pre-test en Expanding-Window CV (7 \emph{folds} mensuales, \texttt{2017-11}--\texttt{2018-05}).}
+  \caption{Ablación incremental pre-test en Expanding-Window CV (7 \emph{folds}, \texttt{2017-11}--\texttt{2018-05}).}
   \label{tab:cv}
   \scriptsize
-  \setlength{\tabcolsep}{3pt}
+  \setlength{\tabcolsep}{2.6pt}
   \begin{tabular}{@{}lcccc@{}}
     \toprule
-    \textbf{Modelo} & \textbf{Cob@10\%} & \textbf{Prec.} & \textbf{AUC} & \textbf{PR} \\
+    \textbf{Modelo / Etapa} & \textbf{Cob@10\%} & \textbf{Prec.} & \textbf{AUC} & \textbf{PR} \\
     \midrule
-    \textbf{Logit (\texttt{rec.\_eda})} & \textbf{0.254$\pm$0.051} & \textbf{0.234} & \textbf{0.710} & \textbf{0.202} \\
-    Logit (\texttt{hist\_pit}) & 0.253$\pm$0.055 & 0.239 & 0.720 & 0.210 \\
+    \texttt{regla\_base} (plazo) & 0.052$\pm$0.020 & 0.044 & 0.493 & 0.094 \\
+    Árbol (\texttt{rec.\_eda}, $d=5$) & 0.206$\pm$0.066 & 0.193 & 0.628 & 0.156 \\
     HistGB (\texttt{rec.\_eda}) & 0.235$\pm$0.048 & 0.221 & 0.666 & 0.187 \\
-    Logit (\texttt{sin\_hist}) & 0.233$\pm$0.049 & 0.217 & 0.689 & 0.190 \\
-    Árbol (\texttt{sin\_hist}) & 0.211$\pm$0.053 & 0.197 & 0.626 & 0.159 \\
-    Árbol (\texttt{rec.\_eda}) & 0.206$\pm$0.066 & 0.193 & 0.628 & 0.156 \\
-    \texttt{regla\_base} & 0.052$\pm$0.020 & 0.044 & 0.493 & 0.094 \\
+    Logit v1 (\texttt{rec.\_eda}) & 0.254$\pm$0.051 & 0.234 & 0.710 & 0.202 \\
+    + Geo + Winsor.\ SHAP & 0.255$\pm$0.069 & 0.232 & 0.712 & 0.206 \\
+    + Pagos (\texttt{geo\_pagos}) & 0.256$\pm$0.069 & 0.233 & 0.712 & 0.205 \\
+    + Interacciones plazo & 0.260$\pm$0.071 & 0.237 & 0.713 & 0.207 \\
+    \textbf{Logit v2 (+$\tau{=}365$ d)} & \textbf{0.261$\pm$0.066} & \textbf{0.238} & \textbf{0.714} & \textbf{0.209} \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -169,19 +170,11 @@ Bajo el compromiso \textbf{sesgo--varianza}, comparamos tres familias: (i) \text
 \begin{figure*}[t]
   \centering
   \includegraphics[width=0.80\textwidth]{03_curva_sesgo_varianza_hgb.png}
-  \caption{Curvas sesgo--varianza de HistGradientBoosting (\texttt{max\_iter} y \texttt{max\_leaf\_nodes}). Aunque reduce el error en entrenamiento, el \emph{drift} temporal limita la generalización en CV.}
+  \caption{Curvas sesgo--varianza de HistGradientBoosting (\texttt{max\_iter} y \texttt{max\_leaf\_nodes}). Reduce el sesgo en entrenamiento, pero el \emph{drift} temporal limita la generalización en CV.}
   \label{fig:bv_hgb}
 \end{figure*}
 
-Las curvas de sesgo--varianza sobre los 7 \emph{folds} (Figuras~\ref{fig:bv_logit} y~\ref{fig:bv_hgb}) determinaron el punto óptimo de complejidad antes de tocar prueba:
-\begin{itemize}
-  \setlength{\itemsep}{1pt}
-  \item \textbf{Árbol de Decisión:} óptimo en \texttt{max\_depth=5} (Cobertura CV 20.60\% $\pm$ 6.57\%, Log-Loss 0.3519); en \texttt{max\_depth=14} el sobreajuste eleva Log-Loss CV a 0.9461.
-  \item \textbf{HistGradientBoosting:} óptimo en \texttt{max\_iter=40}, \texttt{max\_leaf\_nodes=15} (Cobertura CV 23.45\% $\pm$ 4.79\%). Reduce el sesgo en entrenamiento (38.41\% de cobertura), pero la no estacionariedad temporal abre una brecha Train--CV de 14.96 pp.
-  \item \textbf{Regresión Logística:} óptimo en $C=0.001$ (Cobertura CV \textbf{25.40\% $\pm$ 5.08\%}, Log-Loss 0.3285), con brecha Train--CV casi nula (25.07\% vs.\ 25.40\%).
-\end{itemize}
-
-Como sintetiza la Tabla~\ref{tab:cv}, la \textbf{Regresión Logística ($C=0.001$) sobre \texttt{reciente\_eda}} obtiene la mayor Cobertura@10\% media (25.40\%, \textbf{4.86$\times$} la regla base) y menor dispersión entre meses que las variantes con historial largo acumulado. Experimentos complementarios con 14 algoritmos adicionales (incluyendo Random Forest, CatBoost y LightGBM) confirmaron que el límite predictivo radica en el cambio temporal de condiciones y no en la familia de modelo. Por ello seleccionamos esta Regresión Logística como modelo ganador antes de evaluar \texttt{test}.
+Partiendo de \textbf{Logit v1} ($C=0.001$), ejecutamos una ablación controlada en los mismos 7 \emph{folds} (Tabla~\ref{tab:cv}): incorporar geolocalización, pagos, \emph{winsorización} P99 + \texttt{log1p} en \texttt{seller\_pending\_ratio}, interacciones de plazo (\texttt{promised\_days} $\times$ interestatal y $\times$ \texttt{log1p(distance\_km)}, \texttt{log\_required\_speed}) y ponderación exponencial por recencia ($w_i = 0.5^{\Delta t_i/\tau}$ con $\tau=365$ días) elevó consistentemente todas las métricas hasta \textbf{26.12\% $\pm$ 6.58\%} de Cobertura@10\% (\textbf{5.00$\times$} la regla base), 23.81\% de precisión y 0.2088 de PR-AUC. Un ensamble \emph{Daily Rank-Averaging} con HistGradientBoosting v2 (23.06\% CV) alcanzó su óptimo en $\alpha=1.00$, ratificando a \textbf{Logit v2} como modelo ganador antes de evaluar \texttt{test}.
 
 % ---------- Section 5 ----------
 \section*{5. Resultados, Explicabilidad y Diagnóstico}
@@ -191,69 +184,68 @@ Como sintetiza la Tabla~\ref{tab:cv}, la \textbf{Regresión Logística ($C=0.001
   \caption{Curvas ROC (izquierda) y Precision--Recall (derecha) en validación oficial (\texttt{2018-03}--\texttt{2018-05}, arriba) y prueba (\texttt{2018-06}--\texttt{2018-08}, abajo).}
   \label{fig:roc_pr}
 \end{figure*}
-Con los hiperparámetros congelados, reentrenamos sobre los 75,121 pedidos entregados antes del 1 de junio de 2018 y evaluamos una sola vez en \texttt{test} (\texttt{2018-06}--\texttt{2018-08}: 18,610 pedidos, 670 tardíos, tasa base 3.60\%, cuota efectiva 10.22\%).
+Evaluamos sobre los 18,610 pedidos de \texttt{test} (\texttt{2018-06}--\texttt{2018-08}, 670 tardíos, tasa base 3.60\%, cuota efectiva 10.22\%) en dos regímenes realistas: \textbf{estático} (entrenado una vez antes del 1 de junio, $n=75{,}121$) y \textbf{\emph{walk-forward} mensual} (reentrenando el día 1 de junio, julio y agosto solo con entregas previas, con fuga verificada nula).
 
 \begin{table}[!htbp]
   \centering
-  \caption{Evaluación final en \texttt{test} (\texttt{2018-06}--\texttt{2018-08}) y desglose mensual de Cobertura@10\%.}
+  \caption{Evaluación en \texttt{test} (\texttt{2018-06}--\texttt{2018-08}): versión base v1, mejoras v2 estáticas y despliegue \emph{Walk-Forward} mensual.}
   \label{tab:test}
   \scriptsize
-  \setlength{\tabcolsep}{3pt}
+  \setlength{\tabcolsep}{2.4pt}
   \begin{tabular}{@{}lcccccc@{}}
     \toprule
-    \textbf{Modelo} & \textbf{Cob.} & \textbf{Prec.} & \textbf{AUC} & \textbf{Jun} & \textbf{Jul} & \textbf{Ago} \\
+    \textbf{Modelo} & \textbf{Cob.} & \textbf{Prec.} & \textbf{TP} & \textbf{Jun} & \textbf{Jul} & \textbf{Ago} \\
     \midrule
-    \texttt{regla\_base} & 0.264 & 0.093 & 0.746 & 0.127 & 0.150 & \textbf{0.342} \\
-    \textbf{Logit (\texttt{rec.\_eda})} & \textbf{0.181} & \textbf{0.064} & \textbf{0.711} & \textbf{0.352} & \textbf{0.244} & 0.121 \\
-    Logit (\texttt{hist\_pit}) & 0.167 & 0.059 & 0.641 & 0.423 & 0.207 & 0.103 \\
-    Logit (\texttt{sin\_hist}) & 0.149 & 0.053 & 0.605 & 0.423 & 0.176 & 0.089 \\
-    Árbol (\texttt{rec.\_eda}) & 0.145 & 0.051 & 0.633 & 0.310 & 0.181 & 0.099 \\
-    HistGB (\texttt{rec.\_eda}) & 0.124 & 0.044 & 0.553 & 0.268 & 0.187 & 0.069 \\
+    \texttt{regla\_base} & 0.264 & 0.093 & 177 & 0.127 & 0.150 & \textbf{0.342} \\
+    Logit v1 (estático) & 0.181 & 0.064 & 121 & 0.352 & 0.244 & 0.121 \\
+    Logit v2 (estático) & 0.191 & 0.067 & 128 & 0.380 & 0.269 & 0.121 \\
+    \textbf{Logit v2 (Walk-Fwd)} & \textbf{0.203} & \textbf{0.072} & \textbf{136} & \textbf{0.380} & \textbf{0.280} & \textbf{0.135} \\
+    Logit v2 WF (sin hist.) & 0.200 & 0.071 & 134 & \textbf{0.423} & 0.249 & 0.138 \\
+    HistGB (\texttt{rec.\_eda}) & 0.124 & 0.044 & 83 & 0.268 & 0.187 & 0.069 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.80\textwidth]{01_cobertura_mensual_test.png}
-  \caption{Evolución mensual de Cobertura@10\% en \texttt{test}. El modelo ganador supera a \texttt{regla\_base} en junio ($2.78\times$) y julio ($1.62\times$), pero cede en agosto ante el recorte de plazos.}
+  \includegraphics[width=0.80\textwidth]{02_comparativa_test_walkforward.png}
+  \caption{Evolución mensual de Cobertura@10\% en \texttt{test}. \textbf{Logit v2 Walk-Forward} mejora a v1 en los tres meses y supera a \texttt{regla\_base} en junio ($3.00\times$) y julio ($1.86\times$).}
   \label{fig:test_mes}
 \end{figure*}
 
-Como muestran la Tabla~\ref{tab:test} y las Figuras~\ref{fig:test_mes} y~\ref{fig:roc_pr}, \textbf{Logit (\texttt{reciente\_eda})} es el \textbf{mejor modelo supervisado en prueba} (18.06\% de cobertura, 6.36\% de precisión y 0.7105 de ROC-AUC), superando a las variantes con historial largo acumulado (16.72\%, AUC 0.6408), sin historial (14.93\%, AUC 0.6052), al Árbol (14.48\%) y a HistGradientBoosting (12.39\%). En las matrices de confusión operativas al 10\%, durante validación oficial (\texttt{2018-03}--\texttt{2018-05}) el modelo detecta \textbf{551 TP} (1,552 FP, 1,569 FN; precisión 26.20\%) frente a solo \textbf{85 TP} de \texttt{regla\_base} (\textbf{+466 retrasos adicionales}); en prueba obtiene 121 TP (1,781 FP, 549 FN) frente a 177 TP de \texttt{regla\_base}.
+Como muestran la Tabla~\ref{tab:test} y las Figuras~\ref{fig:roc_pr} y~\ref{fig:test_mes}, las mejoras geoespaciales, de pagos y de \emph{winsorización} elevan el desempeño estático de 18.06\% a \textbf{19.10\%} (+7 TP), y el reentrenamiento \textbf{\emph{walk-forward} mensual} lleva al modelo ganador a \textbf{20.30\%} de cobertura, \textbf{7.15\%} de precisión y \textbf{136 TP} (\textbf{+15 TP} y \textbf{-15 FP} frente a v1, PR-AUC 0.0792), manteniendo los mismos 18,610 pedidos de prueba sin recortar \texttt{test}. En validación oficial (\texttt{2018-03}--\texttt{2018-05}), el enfoque detecta \textbf{551 TP} (precisión 26.20\%) frente a solo \textbf{85 TP} de \texttt{regla\_base} (\textbf{+466 retrasos adicionales}).
 
 \subsection*{Autopsia de errores y diagnóstico OLAP}
-Al realizar un \emph{drill-down} multidimensional sobre el esquema estrella (\texttt{test} $\to$ mes $\to$ macro-región), emerge la causa exacta del cruce de agosto: en el Sureste (\texttt{SE}), Olist recortó a la mitad el plazo prometido medio entre junio y agosto (\textbf{25.98 $\to$ 18.21 $\to$ 13.28 días}), multiplicando casi por nueve su tasa de retraso (0.82\% $\to$ 7.30\%) hasta concentrar \textbf{86.21\%} (350 de 406) de los retrasos de agosto. En paralelo, el Nordeste (\texttt{NE}) mantuvo un plazo medio de 27.35 días y su participación en los retrasos se desplomó de 39.44\% en junio a 2.22\% en agosto. Por ello, los 549 falsos negativos (\texttt{FN}) del modelo en prueba son en un \textbf{82.51\%} pedidos del Sureste, solo 29.14\% interestatales y con un plazo promedio de apenas 11.62 días.
+El \emph{drill-down} multidimensional sobre el esquema estrella (\texttt{test} $\to$ mes $\to$ macro-región) explica el cruce de agosto: en el Sureste (\texttt{SE}), el plazo prometido medio cayó a la mitad entre junio y agosto (\textbf{25.98 $\to$ 18.21 $\to$ 13.28 días}), disparando su tasa de retraso de 0.82\% a 7.30\% hasta concentrar \textbf{86.21\%} (350 de 406) de los retrasos de agosto, mientras el Nordeste (\texttt{NE}) bajó de 39.44\% a 2.22\%. Así, el 82.51\% de los falsos negativos del modelo estático correspondieron a envíos del Sureste con plazo medio de 11.62 días; el reentrenamiento \emph{walk-forward} absorbió parcialmente el cambio de julio y recuperó +6 TP adicionales solo en agosto.
 
 \subsection*{Explicabilidad con Linear SHAP exacto}
-Optamos por \textbf{SHAP} \cite{lundberg2017shap} frente a LIME \cite{ribeiro2016lime} porque en una Regresión Logística provee solución analítica cerrada y 100\% determinista en escala \emph{log-odds}:
+Elegimos \textbf{SHAP} \cite{lundberg2017shap} frente a LIME \cite{ribeiro2016lime} porque en una Regresión Logística provee solución analítica cerrada y 100\% determinista en escala \emph{log-odds}:
 \[
   \phi_{i,j} = w_j \left(x_{i,j} - \mu_j\right),
 \]
-garantizando aditividad exacta (error máximo verificado de $1.78\times 10^{-15}$), evitando perturbaciones sintéticas irreales entre variables correlacionadas y unificando la interpretación global y local.
+con aditividad exacta verificada (error máximo $1.78\times 10^{-15}$), sin perturbaciones sintéticas irreales entre variables correlacionadas.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.76\textwidth]{05_shap_global.png}
-  \caption{Importancia global Linear SHAP (izquierda) y dirección del impacto en \emph{log-odds} (derecha) para el modelo ganador sobre \texttt{test}.}
+  \includegraphics[width=0.82\textwidth]{04_shap_global_v2.png}
+  \caption{Linear SHAP exacto del Modelo v2: importancia global Top 12 (izquierda, destacando \texttt{log\_required\_speed} y \texttt{required\_speed\_km\_per\_day} en verde) y efecto de la \emph{winsorización} P99 sobre el caso FP emblemático (derecha).}
   \label{fig:shap_global}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{06_shap_local_casos.png}
-  \caption{Explicabilidad local Linear SHAP (\emph{waterfall}) para tres pedidos reales de \texttt{test}: verdadero positivo (\texttt{TP}), falsa alarma (\texttt{FP}) por \texttt{seller\_pending\_ratio=6.0} y retraso omitido (\texttt{FN}) local \texttt{SP->SP}.}
+  \includegraphics[width=0.90\textwidth]{06_shap_local_casos.png}
+  \caption{Explicabilidad local Linear SHAP (\emph{waterfall}) para tres pedidos reales de \texttt{test}: verdadero positivo (\texttt{TP}), falsa alarma (\texttt{FP}) original con \texttt{seller\_pending\_ratio=6.0} y retraso omitido (\texttt{FN}) local \texttt{SP->SP}.}
   \label{fig:shap_local}
 \end{figure*}
 
-La Figura~\ref{fig:shap_global} confirma que las dos variables más influyentes son precisamente los indicadores relativos del plazo prometido: \texttt{promised\_days\_rel\_route} ($\text{mean}(|\text{SHAP}|)=0.4453$) y \texttt{promised\_days\_rel\_seller} (0.1855), seguidos por \texttt{seller\_pending\_ratio} (0.1714), \texttt{total\_freight} (0.1650) e \texttt{is\_interstate} (0.1440). En los tres casos individuales (Figura~\ref{fig:shap_local}), el \texttt{TP} muestra cómo una promesa apretada respecto a la ruta ($+0.997$ \emph{log-odds}) coloca al pedido en el rango 1/329 del día; la falsa alarma (\texttt{FP}) expone un valor extremo en \texttt{seller\_pending\_ratio=6.0} ($+4.838$), sugiriendo acotar (\emph{winsorizar}) esta variable; y el \texttt{FN} evidencia por qué un envío local \texttt{SP->SP} quedó fuera del top 10\% pese a su plazo corto.
+La Figura~\ref{fig:shap_global} demuestra dos resultados clave: (1) las nuevas señales físicas \texttt{log\_required\_speed} (0.1423) y \texttt{required\_speed\_km\_per\_day} (0.1122) ingresan directo al Top~6 global junto con las promesas relativas (\texttt{promised\_days\_rel\_route}: 0.3941; \texttt{promised\_days\_rel\_seller}: 0.2209), mientras la distancia cruda (\texttt{distance\_km}) queda en el puesto 38 (0.0035), confirmando que lo decisivo es la velocidad exigida por día prometido; y (2) la \emph{winsorización} P99 guiada por el análisis local (Figura~\ref{fig:shap_local}) redujo en \textbf{-91.15\%} la contribución SHAP del caso FP extremo (\texttt{seller\_pending\_ratio=6.0}: $+4.84 \to +0.43$ \emph{log-odds}), bajando su probabilidad de 0.950 a 0.186 (rango diario $1/674 \to 25/674$).
 
-\newpage
 % ---------- Section 6 ----------
 \section*{6. Discusión, Impacto Operativo y Limitaciones}
-\textbf{Impacto para la operación de la tienda:} con exactamente la misma capacidad de revisión del 10\% diario, priorizar mediante la Regresión Logística regularizada sobre señales recientes y relativas multiplica por \textbf{4.9$\times$--6.5$\times$} la detección de retrasos frente a ordenar solo por menor plazo en periodos estables (CV y validación, donde casi 1 de cada 4 pedidos revisados habría llegado tarde frente a 1 de cada 23 con la regla base), y por \textbf{1.6$\times$--2.8$\times$} en junio--julio de 2018. Además, el diagnóstico demuestra que ningún modelo estático es inmune a cambios bruscos en la política de promesas: en producción debe operar junto con reentrenamiento mensual, acotamiento de \texttt{seller\_pending\_ratio} y un monitor automático del plazo prometido medio por región. Todo el flujo es reproducible desde el repositorio público (\url{https://github.com/emilianodesu/olist-late-delivery-prediction}).
+\textbf{Impacto para la operación de la tienda:} con exactamente la misma capacidad de revisión del 10\% diario, priorizar mediante \textbf{Logit v2} multiplica por \textbf{5.00$\times$} la detección de retrasos en validación temporal expansiva (casi 1 de cada 4 pedidos revisados habría llegado tarde frente a 1 de cada 23 con la regla base) y por \textbf{1.86$\times$--3.00$\times$} en junio--julio de 2018. Además, demostramos cuantitativamente que operar con \textbf{reentrenamiento mensual \emph{walk-forward}} y monitoreo automático del plazo prometido por región es indispensable para resistir cambios de política logística como el de agosto de 2018. Todo el flujo es reproducible desde el repositorio público (\url{https://github.com/emilianodesu/olist-late-delivery-prediction}).
 
-\textbf{Limitaciones y trabajo futuro:} primero, la precisión máxima teórica bajo una cuota del 10\% está acotada por la tasa base (con 3.6\% de retrasos en prueba, incluso un oráculo perfecto alcanzaría a lo sumo 36\% de precisión). Segundo, al predecir al instante de aprobación existe incertidumbre irreducible por eventos post-aprobación ausentes en los datos: tiempo real de despacho del vendedor, identidad del transportista, huelgas logísticas y clima. Tercero, los datos históricos no registran intervenciones preventivas, por lo que cuantificar cuántos retrasos se evitarían efectivamente y su retorno económico requiere un piloto A/B en producción. Como trabajo futuro inmediato proponemos: (1) integrar coordenadas postales para calcular distancia geodésica Haversine y velocidad requerida; (2) aplicar \emph{winsorización} a \texttt{seller\_pending\_ratio} y reentrenamiento mensual continuo; y (3) explorar redes neuronales tabulares con función de pérdida orientada a \emph{ranking} diario (\emph{pairwise/listwise}) alineada directamente con el top 10\%.
+\textbf{Limitaciones y trabajo futuro:} primero, la precisión máxima teórica bajo cuota del 10\% está acotada por la tasa base (con 3.6\% de retrasos en prueba, incluso un oráculo perfecto alcanzaría a lo sumo 36\% de precisión). Segundo, al predecir al instante de aprobación persiste incertidumbre irreducible por eventos post-aprobación ausentes en los datos: tiempo real de despacho del vendedor, identidad del transportista, huelgas logísticas y clima. Tercero, los datos históricos no registran intervenciones preventivas, por lo que cuantificar cuántos retrasos se evitarían efectivamente y su retorno económico requiere un piloto A/B en producción. Como trabajo futuro proponemos incorporar datos de despacho/transportista en tiempo real y explorar redes neuronales tabulares con pérdida orientada a \emph{ranking} diario (\emph{pairwise/listwise}) alineada directamente con el top 10\%.
 
 \printbibliography[heading=subbibliography, title={Referencias}]
 

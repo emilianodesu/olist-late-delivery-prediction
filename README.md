@@ -8,9 +8,9 @@ Proyecto final de **Minería de Datos** (UNAM · IIMAS · Licenciatura en Cienci
 | :--- | :--- |
 | **1. Comprensión del Negocio** | Propuesta, problema de cuota diaria al 10 % y artículo (`article/articulo_olist_equipo10.pdf`) |
 | **2. Comprensión de los Datos** | `notebooks/01_exploracion_y_preparacion.ipynb`, `docs/eda.md`, `docs/data_dictionary.md`, `reports/eda/` |
-| **3. Preparación de los Datos** | DW Medallón (`sql/`, `scripts/run_pipeline.py`), `scripts/build_features.py`, `notebooks/01_exploracion_y_preparacion.ipynb` (`data/features/orders_prepared_crisp.parquet`, `reports/prep/`) |
-| **4. Modelado** | `scripts/train_models.py`, `docs/modeling.md`, `notebooks/02_modelado_evaluacion_y_explicabilidad.ipynb` (`reports/modeling/`, `reports/modeling_crisp/`) |
-| **5. Evaluación y Explicabilidad** | Simulación diaria 10 %, curvas ROC/PR, matrices de confusión, lectura OLAP y Linear SHAP en `notebooks/02_modelado_evaluacion_y_explicabilidad.ipynb` (`reports/eval_crisp/`) |
+| **3. Preparación de los Datos** | DW Medallón (`sql/`, `scripts/run_pipeline.py`), `scripts/build_features.py`, `scripts/build_geo_features.py` (`data/exports/order_geo_payments.parquet`), `notebooks/01_exploracion_y_preparacion.ipynb` (`reports/prep/`) |
+| **4. Modelado** | `scripts/train_models.py`, `docs/modeling.md`, `notebooks/02_modelado_evaluacion_y_explicabilidad.ipynb` (`reports/modeling/`, `reports/modeling_crisp/`, `reports/geo_mejoras/`) |
+| **5. Evaluación y Explicabilidad** | Simulación diaria 10 %, curvas ROC/PR, matrices de confusión, Walk-Forward mensual, lectura OLAP y Linear SHAP en `notebooks/02_modelado_evaluacion_y_explicabilidad.ipynb` (`reports/eval_crisp/`, `reports/geo_mejoras/`) |
 | **6. Despliegue y Reporte** | Artículo LaTeX CRISP-DM (`article/articulo_olist_equipo10.tex` y `article/articulo_olist_equipo10.pdf`) y guía reproducible |
 
 ---
