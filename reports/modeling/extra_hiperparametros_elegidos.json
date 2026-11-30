@@ -1,0 +1,124 @@
+{
+  "cart_sin_historial": {
+    "algoritmo": "cart",
+    "variante": "sin_historial",
+    "params": {
+      "max_depth": 5,
+      "min_samples_leaf": 200,
+      "class_weight": "balanced"
+    }
+  },
+  "cart": {
+    "algoritmo": "cart",
+    "variante": "historial",
+    "params": {
+      "max_depth": 5,
+      "min_samples_leaf": 50,
+      "class_weight": "balanced"
+    }
+  },
+  "id3_sin_historial": {
+    "algoritmo": "id3",
+    "variante": "sin_historial",
+    "params": {
+      "max_depth": 5,
+      "min_samples_leaf": 200,
+      "class_weight": "balanced"
+    }
+  },
+  "id3": {
+    "algoritmo": "id3",
+    "variante": "historial",
+    "params": {
+      "max_depth": 5,
+      "min_samples_leaf": 50,
+      "class_weight": "balanced"
+    }
+  },
+  "bagging_sin_historial": {
+    "algoritmo": "bagging",
+    "variante": "sin_historial",
+    "params": {
+      "max_depth": 10,
+      "min_samples_leaf": 50
+    }
+  },
+  "bagging": {
+    "algoritmo": "bagging",
+    "variante": "historial",
+    "params": {
+      "max_depth": 10,
+      "min_samples_leaf": 50
+    }
+  },
+  "random_forest_sin_historial": {
+    "algoritmo": "random_forest",
+    "variante": "sin_historial",
+    "params": {
+      "max_depth": 14,
+      "min_samples_leaf": 100,
+      "class_weight": "balanced_subsample"
+    }
+  },
+  "random_forest": {
+    "algoritmo": "random_forest",
+    "variante": "historial",
+    "params": {
+      "max_depth": 14,
+      "min_samples_leaf": 100,
+      "class_weight": null
+    }
+  },
+  "extra_trees_sin_historial": {
+    "algoritmo": "extra_trees",
+    "variante": "sin_historial",
+    "params": {
+      "max_depth": 14,
+      "min_samples_leaf": 20
+    }
+  },
+  "extra_trees": {
+    "algoritmo": "extra_trees",
+    "variante": "historial",
+    "params": {
+      "max_depth": 8,
+      "min_samples_leaf": 20
+    }
+  },
+  "adaboost_sin_historial": {
+    "algoritmo": "adaboost",
+    "variante": "sin_historial",
+    "params": {
+      "max_depth": 2,
+      "n_estimators": 300,
+      "learning_rate": 0.5
+    }
+  },
+  "adaboost": {
+    "algoritmo": "adaboost",
+    "variante": "historial",
+    "params": {
+      "max_depth": 1,
+      "n_estimators": 300,
+      "learning_rate": 0.1
+    }
+  },
+  "hist_gb_sin_historial": {
+    "algoritmo": "hist_gb",
+    "variante": "sin_historial",
+    "params": {
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_samples_leaf": 20
+    }
+  },
+  "hist_gb": {
+    "algoritmo": "hist_gb",
+    "variante": "historial",
+    "params": {
+      "learning_rate": 0.05,
+      "max_depth": 3,
+      "min_samples_leaf": 20
+    }
+  }
+}

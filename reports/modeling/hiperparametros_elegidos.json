@@ -1,0 +1,53 @@
+{
+  "logit_sin_historial": {
+    "algoritmo": "logit",
+    "variante": "sin_historial",
+    "params": {
+      "C": 0.01,
+      "class_weight": null
+    }
+  },
+  "logit": {
+    "algoritmo": "logit",
+    "variante": "historial",
+    "params": {
+      "C": 0.01,
+      "class_weight": null
+    }
+  },
+  "logit_w90": {
+    "algoritmo": "logit",
+    "variante": "historial_w90",
+    "params": {
+      "C": 0.001,
+      "class_weight": null
+    }
+  },
+  "arbol_sin_historial": {
+    "algoritmo": "arbol",
+    "variante": "sin_historial",
+    "params": {
+      "max_depth": 5,
+      "min_samples_leaf": 200,
+      "class_weight": "balanced"
+    }
+  },
+  "arbol": {
+    "algoritmo": "arbol",
+    "variante": "historial",
+    "params": {
+      "max_depth": 5,
+      "min_samples_leaf": 50,
+      "class_weight": "balanced"
+    }
+  },
+  "arbol_w90": {
+    "algoritmo": "arbol",
+    "variante": "historial_w90",
+    "params": {
+      "max_depth": 5,
+      "min_samples_leaf": 500,
+      "class_weight": null
+    }
+  }
+}

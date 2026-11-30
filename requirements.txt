@@ -3,3 +3,7 @@ psycopg[binary]
 pandas
 pyarrow
 python-dotenv
+numpy
+scikit-learn>=1.4
+catboost
+lightgbm

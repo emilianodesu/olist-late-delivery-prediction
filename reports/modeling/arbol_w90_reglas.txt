@@ -1,0 +1,76 @@
+|--- hist_route_days_w90 <= 0.042
+|   |--- margin_seller_days <= -0.275
+|   |   |--- hist_state_rate_w90 <= -0.033
+|   |   |   |--- hist_seller_days_w90 <= 0.121
+|   |   |   |   |--- approval_delay_hours <= 1.196
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- approval_delay_hours >  1.196
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- hist_seller_days_w90 >  0.121
+|   |   |   |   |--- hist_route_n_w90 <= 1.273
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_route_n_w90 >  1.273
+|   |   |   |   |   |--- class: 0
+|   |   |--- hist_state_rate_w90 >  -0.033
+|   |   |   |--- margin_seller_days_w90 <= -1.863
+|   |   |   |   |--- class: 0
+|   |   |   |--- margin_seller_days_w90 >  -1.863
+|   |   |   |   |--- margin_seller_days <= -1.431
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- margin_seller_days >  -1.431
+|   |   |   |   |   |--- class: 0
+|   |--- margin_seller_days >  -0.275
+|   |   |--- max_item_weight_g <= 1.889
+|   |   |   |--- hist_route_days <= 0.040
+|   |   |   |   |--- primary_category_en_perfumery <= 0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- primary_category_en_perfumery >  0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- hist_route_days >  0.040
+|   |   |   |   |--- hist_state_rate_w90 <= -0.356
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_state_rate_w90 >  -0.356
+|   |   |   |   |   |--- class: 0
+|   |   |--- max_item_weight_g >  1.889
+|   |   |   |--- class: 0
+|--- hist_route_days_w90 >  0.042
+|   |--- margin_route_days_w90 <= -0.680
+|   |   |--- customer_state_RJ <= 0.500
+|   |   |   |--- hist_route_days <= 1.412
+|   |   |   |   |--- hist_state_rate <= -0.110
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_state_rate >  -0.110
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- hist_route_days >  1.412
+|   |   |   |   |--- margin_seller_days_w90 <= -0.125
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- margin_seller_days_w90 >  -0.125
+|   |   |   |   |   |--- class: 0
+|   |   |--- customer_state_RJ >  0.500
+|   |   |   |--- hist_state_rate <= 2.631
+|   |   |   |   |--- hist_route_days_w90 <= 1.748
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_route_days_w90 >  1.748
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- hist_state_rate >  2.631
+|   |   |   |   |--- class: 0
+|   |--- margin_route_days_w90 >  -0.680
+|   |   |--- customer_state_RJ <= 0.500
+|   |   |   |--- margin_route_days_w90 <= 0.051
+|   |   |   |   |--- hist_route_days <= 1.529
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_route_days >  1.529
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- margin_route_days_w90 >  0.051
+|   |   |   |   |--- customer_region_NE <= 0.500
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- customer_region_NE >  0.500
+|   |   |   |   |   |--- class: 0
+|   |   |--- customer_state_RJ >  0.500
+|   |   |   |--- hist_route_days <= 0.178
+|   |   |   |   |--- class: 0
+|   |   |   |--- hist_route_days >  0.178
+|   |   |   |   |--- hist_state_rate <= 2.706
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- hist_state_rate >  2.706
+|   |   |   |   |   |--- class: 0

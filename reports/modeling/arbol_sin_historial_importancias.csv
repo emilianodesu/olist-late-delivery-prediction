@@ -1,0 +1,14 @@
+variable,importancia
+customer_state_SP,0.32342257338569086
+promised_days_from_approval,0.21943646851633347
+customer_state_MG,0.122530844298819
+customer_region_S,0.10143636313091647
+customer_region_CO,0.06218981439602543
+total_freight,0.05136516978835652
+customer_state_PR,0.027724901139405705
+total_price,0.0217698203170794
+approval_delay_hours,0.020201601957151382
+primary_seller_state_RJ,0.017191922407820862
+primary_seller_state_MG,0.015160246366080486
+freight_ratio,0.008802682096854302
+primary_category_en_computers_accessories,0.00876759219946612

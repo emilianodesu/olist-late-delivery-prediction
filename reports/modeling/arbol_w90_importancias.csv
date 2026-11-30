@@ -1,0 +1,15 @@
+variable,importancia
+hist_route_days_w90,0.3280602468988665
+margin_route_days_w90,0.23847125661416568
+hist_state_rate,0.1591167610978566
+customer_state_RJ,0.10581688416663121
+hist_route_days,0.09823574170639918
+hist_seller_days_w90,0.016938731669724927
+hist_state_rate_w90,0.016169746933561366
+margin_seller_days_w90,0.01006251093889461
+margin_seller_days,0.00984308281317305
+hist_route_n_w90,0.006050719088000863
+approval_delay_hours,0.004616223227172209
+customer_region_NE,0.0038231511350067487
+max_item_weight_g,0.0019298985451887793
+primary_category_en_perfumery,0.0008650451653582137
