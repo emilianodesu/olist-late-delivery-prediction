@@ -1,0 +1,31 @@
+rol,columna,dtype,nunique
+Identificador,customer_id,object,96394
+Identificador,order_id,object,96394
+Fecha / temporal,approval_year_month,object,23
+Fecha / temporal,order_approved_at,datetime64[us],88218
+Fecha / temporal,order_estimated_delivery_date,datetime64[us],445
+Fecha / temporal,order_purchase_timestamp,datetime64[us],95872
+Predictor numérico,approval_delay_hours,float64,7912
+Predictor numérico,distinct_product_count,int64,8
+Predictor numérico,distinct_seller_state_count,int64,3
+Predictor numérico,freight_ratio,float64,41635
+Predictor numérico,item_count,int64,17
+Predictor numérico,max_item_weight_g,float64,2158
+Predictor numérico,promised_days_from_approval,int64,98
+Predictor numérico,seller_count,int64,5
+Predictor numérico,total_freight,float64,7476
+Predictor numérico,total_order_value,float64,26993
+Predictor numérico,total_price,float64,7433
+Predictor numérico,total_volume_cm3,float64,6260
+Predictor numérico,total_weight_g,float64,2858
+Predictor categórico / booleano,customer_region,object,5
+Predictor categórico / booleano,customer_state,object,27
+Predictor categórico / booleano,is_interstate,bool,2
+Predictor categórico / booleano,is_multi_seller,bool,2
+Predictor categórico / booleano,primary_category_en,object,72
+Predictor categórico / booleano,primary_seller_id,object,2958
+Predictor categórico / booleano,primary_seller_state,object,22
+Predictor categórico / booleano,route_state_pair,object,429
+Corte PIT (no predictor),order_delivered_customer_date,datetime64[us],95583
+Variable objetivo,delay_days,int64,198
+Variable objetivo,is_late,int64,2

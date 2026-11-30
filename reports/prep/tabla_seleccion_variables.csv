@@ -1,0 +1,31 @@
+columna,rol,decision,justificacion
+order_id,Identificador,Solo trazabilidad,Llave primaria y desempate determinista (order_id ASC); no entra como predictor.
+customer_id,Identificador,Solo trazabilidad,"Identificador único por pedido (96,394 valores únicos); sin poder generalizador."
+order_purchase_timestamp,Fecha / temporal,Descartar,Su señal operativa sin fuga queda resumida en approval_delay_hours.
+order_approved_at,Fecha / temporal,Solo corte PIT,"Instante de decisión T; se usa para orden cronológico, cálculo PIT y derivar hora/fin de semana."
+approval_year_month,Fecha / temporal,Solo corte PIT,Define las particiones temporales y los folds de validación expansiva; no entra como predictor.
+order_estimated_delivery_date,Fecha / temporal,Descartar,Su información operativa ya está capturada en promised_days_from_approval.
+promised_days_from_approval,Predictor numérico,Conservar,Variable clave de promesa logística; fuerte relación con delay_days y cambio de régimen en 2018.
+approval_delay_hours,Predictor numérico,Conservar,Captura fricción de pago/aprobación conocida en T (correlación positiva con retraso).
+item_count,Predictor numérico,Conservar,Mide complejidad de surtido del pedido.
+distinct_product_count,Predictor numérico,Conservar,Diferencia pedidos con múltiples referencias distintas.
+seller_count,Predictor numérico,Conservar,Captura coordinación entre vendedores.
+total_price,Predictor numérico,Conservar,Valor monetario base de la mercancía; se conserva frente a total_order_value.
+total_freight,Predictor numérico,Conservar,Mayor correlación de Spearman univariada con is_late (0.0523) y señal de distancia/volumen.
+total_order_value,Predictor numérico,Descartar,Colinealidad extrema con total_price (Spearman = 0.9898); redundante con total_price + total_freight.
+freight_ratio,Predictor numérico,Conservar,Proporción de costo logístico respecto al valor del pedido.
+total_weight_g,Predictor numérico,Conservar,Tendencia creciente de retraso por quintil de peso; se conserva frente a max_item_weight_g.
+max_item_weight_g,Predictor numérico,Descartar,Colinealidad extrema con total_weight_g (Spearman = 0.9827).
+total_volume_cm3,Predictor numérico,Conservar,Volumen total del envío y base para calcular densidad física.
+distinct_seller_state_count,Predictor numérico,Conservar,Indica dispersión geográfica de origen en pedidos multi-vendedor.
+is_multi_seller,Predictor categórico / booleano,Conservar,Fuerte contraste en tasa de retraso (6.8534% vs. 1.0212%).
+primary_category_en,Predictor categórico / booleano,Conservar,72 categorías con diferencias consistentes en retrasos y plazos.
+customer_state,Predictor categórico / booleano,Conservar,27 estados destino con alta heterogeneidad logística y soporte para tasas PIT.
+customer_region,Predictor categórico / booleano,Conservar,5 macro-regiones IBGE con brechas estructurales de riesgo.
+primary_seller_id,Predictor categórico / booleano,Solo corte PIT,"Alta cardinalidad (2,958 niveles); se resume mediante tasas PIT suavizadas y carga pendiente."
+primary_seller_state,Predictor categórico / booleano,Conservar,22 estados origen (70.8758% concentrado en SP).
+is_interstate,Predictor categórico / booleano,Conservar,Diferenciador estructural (+3.5110 pp en envíos interestatales; razón 1.7763).
+route_state_pair,Predictor categórico / booleano,Conservar,429 rutas origen-destino con los mayores gradientes de riesgo del EDA.
+order_delivered_customer_date,Corte PIT (no predictor),Solo corte PIT,Fecha post-entrega estrictamente prohibida como predictor; define el corte anti-leakage (< T).
+is_late,Variable objetivo,Variable objetivo,Etiqueta binaria principal a predecir.
+delay_days,Variable objetivo,Variable objetivo,Variable auxiliar post-entrega; prohibida como predictor.
