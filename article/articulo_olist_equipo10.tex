@@ -52,7 +52,7 @@
   {\Large\bfseries Proyecto Final: Predicción Temprana de Entregas Tardías en Olist}\\[6pt]
   {\normalsize\bfseries Carlos Emiliano Mendoza Hernández \quad $\cdot$ \quad Fabián Rueda Reyes \quad $\cdot$ \quad Pancardo Botello Isaac}\\[5pt]
   {\small\itshape Universidad Nacional Autónoma de México (UNAM) --- Instituto de Investigaciones en Matemáticas Aplicadas y en Sistemas (IIMAS)}\\[2pt]
-  {\small\itshape Licenciatura en Ciencia de Datos $\cdot$ Minería de Datos $\cdot$ Semestre 2027-2 $\cdot$ Equipo 10}\\[5pt]
+  {\small\itshape Licenciatura en Ciencia de Datos $\cdot$ Minería de Datos $\cdot$ Semestre 2027-1 $\cdot$ Equipo 10}\\[5pt]
   {\footnotesize
     \textbf{Profesora:} Dra.\ Ileana Grave\\[2pt]
     \textbf{Ayudante:} Roberto Jhoshua Alegre Ventura\\[2pt]
@@ -181,7 +181,7 @@ Las curvas de sesgo--varianza sobre los 7 \emph{folds} (Figuras~\ref{fig:bv_logi
   \item \textbf{Regresión Logística:} óptimo en $C=0.001$ (Cobertura CV \textbf{25.40\% $\pm$ 5.08\%}, Log-Loss 0.3285), con brecha Train--CV casi nula (25.07\% vs.\ 25.40\%).
 \end{itemize}
 
-Como sintetiza la Tabla~\ref{tab:cv}, la \textbf{Regresión Logística ($C=0.001$) sobre \texttt{reciente\_eda}} obtiene la mayor Cobertura@10\% media (25.40\%, \textbf{4.86$\times$} la regla base) y menor dispersión entre meses que las variantes con historial largo acumulado. Experimentos complementarios con 14 algoritmos adicionales (incluyendo Random Forest, CatBoost y LightGBM) confirmaron que el límite predictivo radica en el cambio temporal de condiciones y no en la familia de modelo. Por ello seleccionamos esta Regresión Logística como modelo ganador antes de evaluar \texttt{test}.
+Como sintetiza la Tabla~\ref{tab:cv}, la \textbf{Regresión Logística ($C=0.001$) sobre \texttt{reciente\_eda}} obtiene la mayor Cobertura@10\% media (25.40\%, \textbf{4.86$\times$} la regla base) y menor dispersión entre meses que las variantes con historial largo acumulado. Experimentos complementarios con nueve algoritmos adicionales (CART, ID3, \emph{bagging}, Random Forest, Extra Trees, AdaBoost, HistGradientBoosting, CatBoost y LightGBM), además de reentrenamiento mensual, confirmaron que el límite predictivo radica en el cambio temporal de condiciones y no en la familia de modelo. Por ello seleccionamos esta Regresión Logística como modelo ganador antes de evaluar \texttt{test}.
 
 % ---------- Section 5 ----------
 \section*{5. Resultados, Explicabilidad y Diagnóstico}
@@ -230,7 +230,7 @@ Optamos por \textbf{SHAP} \cite{lundberg2017shap} frente a LIME \cite{ribeiro201
 \[
   \phi_{i,j} = w_j \left(x_{i,j} - \mu_j\right),
 \]
-garantizando aditividad exacta (error máximo verificado de $1.78\times 10^{-15}$), evitando perturbaciones sintéticas irreales entre variables correlacionadas y unificando la interpretación global y local.
+garantizando aditividad exacta (error máximo verificado de $1.78\times 10^{-15}$) bajo el supuesto de independencia entre variables (versión intervencional), evitando perturbaciones sintéticas irreales entre variables correlacionadas y unificando la interpretación global y local.
 
 \begin{figure*}[t]
   \centering
@@ -253,7 +253,7 @@ La Figura~\ref{fig:shap_global} confirma que las dos variables más influyentes 
 \section*{6. Discusión, Impacto Operativo y Limitaciones}
 \textbf{Impacto para la operación de la tienda:} con exactamente la misma capacidad de revisión del 10\% diario, priorizar mediante la Regresión Logística regularizada sobre señales recientes y relativas multiplica por \textbf{4.9$\times$--6.5$\times$} la detección de retrasos frente a ordenar solo por menor plazo en periodos estables (CV y validación, donde casi 1 de cada 4 pedidos revisados habría llegado tarde frente a 1 de cada 23 con la regla base), y por \textbf{1.6$\times$--2.8$\times$} en junio--julio de 2018. Además, el diagnóstico demuestra que ningún modelo estático es inmune a cambios bruscos en la política de promesas: en producción debe operar junto con reentrenamiento mensual, acotamiento de \texttt{seller\_pending\_ratio} y un monitor automático del plazo prometido medio por región. Todo el flujo es reproducible desde el repositorio público (\url{https://github.com/emilianodesu/olist-late-delivery-prediction}).
 
-\textbf{Limitaciones y trabajo futuro:} primero, la precisión máxima teórica bajo una cuota del 10\% está acotada por la tasa base (con 3.6\% de retrasos en prueba, incluso un oráculo perfecto alcanzaría a lo sumo 36\% de precisión). Segundo, al predecir al instante de aprobación existe incertidumbre irreducible por eventos post-aprobación ausentes en los datos: tiempo real de despacho del vendedor, identidad del transportista, huelgas logísticas y clima. Tercero, los datos históricos no registran intervenciones preventivas, por lo que cuantificar cuántos retrasos se evitarían efectivamente y su retorno económico requiere un piloto A/B en producción. Como trabajo futuro inmediato proponemos: (1) integrar coordenadas postales para calcular distancia geodésica Haversine y velocidad requerida; (2) aplicar \emph{winsorización} a \texttt{seller\_pending\_ratio} y reentrenamiento mensual continuo; y (3) explorar redes neuronales tabulares con función de pérdida orientada a \emph{ranking} diario (\emph{pairwise/listwise}) alineada directamente con el top 10\%.
+\textbf{Limitaciones y trabajo futuro:} primero, la precisión máxima teórica bajo una cuota del 10\% está acotada por la tasa base (con 3.6\% de retrasos en prueba, incluso un oráculo perfecto alcanzaría a lo sumo 36\% de precisión). Segundo, al predecir al instante de aprobación existe incertidumbre irreducible por eventos post-aprobación ausentes en los datos: tiempo real de despacho del vendedor, identidad del transportista, huelgas logísticas y clima. Tercero, los datos históricos no registran intervenciones preventivas, por lo que cuantificar cuántos retrasos se evitarían efectivamente y su retorno económico requiere un piloto A/B en producción. Cuarto, parte de la ingeniería de variables (el plazo relativo a la duración histórica de la ruta y la exclusión de variables con comportamiento de reloj) se diseñó tras diagnosticar el periodo de prueba; aunque la selección del modelo y de sus hiperparámetros se hizo solo con la validación temporal, el desempeño en \texttt{test} podría estar ligeramente sobreestimado. Como trabajo futuro inmediato proponemos: (1) integrar coordenadas postales para calcular distancia geodésica Haversine y velocidad requerida; (2) aplicar \emph{winsorización} a \texttt{seller\_pending\_ratio} y reentrenamiento mensual continuo; y (3) explorar redes neuronales tabulares con función de pérdida orientada a \emph{ranking} diario (\emph{pairwise/listwise}) alineada directamente con el top 10\%.
 
 \printbibliography[heading=subbibliography, title={Referencias}]
 
