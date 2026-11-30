@@ -1,6 +1,15 @@
 # Modelado predictivo y experimentación (Equipo 10)
 
 Responsable: Fabián Rueda Reyes.
+
+> **Nota sobre la selección final.** Este documento registra el experimento base con partición fija
+> (validación mar–may 2018, prueba jun–ago 2018) y los análisis adicionales que lo acompañaron.
+> La selección final del modelo se hizo después con validación temporal de 7 cortes mensuales,
+> sobre los mismos predictores point-in-time y algunas variables nuevas, y está en
+> *notebooks/02_modelado_evaluacion_y_explicabilidad.ipynb* y en el artículo
+> (*article/articulo_olist_equipo10.pdf*). Por eso algunas cifras difieren: por ejemplo, la logística
+> sin historial obtiene aquí 25.8 % de cobertura en prueba y en el artículo 14.9 %, porque cambian el
+> protocolo de selección y la regularización. Las cifras oficiales del proyecto son las del artículo.
 Entrada: *data/exports/vw_orders_modeling_base.parquet* (handoff de Gold).
 
 ## 1. Cómo reproducir
