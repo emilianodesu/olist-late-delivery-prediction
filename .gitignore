@@ -26,4 +26,3 @@ data/raw/*.zip
 data/features/
 # Puntuaciones: se versiona solo el Parquet (el CSV es una copia pesada)
 data/scores/*.csv
-.venv/

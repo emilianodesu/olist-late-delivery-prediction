@@ -4,6 +4,10 @@ pandas
 pyarrow
 python-dotenv
 numpy
+scipy
 scikit-learn>=1.4
 catboost
 lightgbm
+matplotlib
+seaborn
+ipykernel

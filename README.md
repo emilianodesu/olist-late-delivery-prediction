@@ -1,6 +1,6 @@
 # Predicción Temprana de Entregas Tardías en Olist (Equipo 10)
 
-Proyecto final de **Minería de Datos** (UNAM · IIMAS · Licenciatura en Ciencia de Datos, Semestre 2027-2) desarrollado bajo la metodología **CRISP-DM**. Integra un **Data Warehouse reproducible en PostgreSQL 16** (arquitectura Medallón **Bronze → Silver → Gold**), análisis exploratorio y preparación de variables *point-in-time* (PIT) sin fuga de datos, modelado con **validación temporal expansiva (7 folds)** y curvas de **sesgo–varianza**, simulación diaria al 10 %, explicabilidad con **Linear SHAP exacto** y artículo técnico en LaTeX.
+Proyecto final de **Minería de Datos** (UNAM · IIMAS · Licenciatura en Ciencia de Datos, Semestre 2027-1) desarrollado bajo la metodología **CRISP-DM**. Integra un **Data Warehouse reproducible en PostgreSQL 16** (arquitectura Medallón **Bronze → Silver → Gold**), análisis exploratorio y preparación de variables *point-in-time* (PIT) sin fuga de datos, modelado con **validación temporal expansiva (7 folds)** y curvas de **sesgo–varianza**, simulación diaria al 10 %, explicabilidad con **Linear SHAP exacto** y artículo técnico en LaTeX.
 
 ### Mapa CRISP-DM del Repositorio
 
@@ -28,25 +28,48 @@ Proyecto final de **Minería de Datos** (UNAM · IIMAS · Licenciatura en Cienci
 ├── .gitignore
 ├── docker-compose.yml
 ├── requirements.txt
+├── article/
+│   ├── articulo_olist_equipo10.tex  # Artículo final en LaTeX (formato dos columnas)
+│   ├── articulo_olist_equipo10.pdf  # Artículo final compilado
+│   └── references.bib               # Referencias bibliográficas
 ├── data/
 │   ├── raw/                  # CSVs crudos de Olist (gitignored; .gitkeep rastreado)
-│   └── exports/              # Snapshots Parquet y CSV (.gitkeep rastreado)
+│   ├── exports/              # Snapshots Parquet y CSV de Gold (.gitkeep rastreado)
+│   ├── features/             # Features PIT regenerables (gitignored)
+│   └── scores/               # Puntuaciones de riesgo (risk_scores.parquet)
 ├── docs/
-│   └── data_dictionary.md    # Diccionario completo, reglas de exclusión y contrato PIT/no-leakage
+│   ├── data_dictionary.md    # Diccionario completo, reglas de exclusión y contrato PIT/no-leakage
+│   ├── eda.md                # Hallazgos del análisis exploratorio y cambio de régimen
+│   └── modeling.md           # Documentación del experimento base de modelado y ablaciones
+├── notebooks/
+│   ├── 01_exploracion_y_preparacion.ipynb          # EDA, selección de variables y preparación CRISP-DM
+│   └── 02_modelado_evaluacion_y_explicabilidad.ipynb # CV expansiva (7 folds), test, OLAP y Linear SHAP
+├── reports/
+│   ├── eda/                  # Tablas y gráficas del análisis exploratorio
+│   ├── prep/                 # Inventario de selección y conjuntos de variables (feature_sets.json)
+│   ├── modeling/             # Experimentos de scripts/train_*.py y comparativa de algoritmos
+│   ├── modeling_crisp/       # Curvas sesgo-varianza y resultados de CV expansiva
+│   └── eval_crisp/           # Evaluación en test, ROC/PR, autopsia de errores, OLAP y SHAP
 ├── scripts/
 │   ├── download_olist.py      # Descarga vía API de Kaggle y verificación de los 6 CSV
 │   ├── load_bronze.py         # Carga idempotente hacia bronze.* + SHA-256
 │   ├── run_pipeline.py        # Orquestador end-to-end (init → bronze → silver → gold → DQ)
-│   └── export_gold_handoff.py # Exportación Parquet + CSV y verificación de lectura
-└── sql/
-    ├── 00_init/01_create_schemas.sql
-    ├── 01_bronze/01_ddl_bronze.sql
-    ├── 02_silver/01_ddl_silver.sql
-    ├── 02_silver/02_load_silver.sql
-    ├── 03_gold/01_ddl_gold.sql
-    ├── 03_gold/02_load_gold.sql
-    ├── 03_gold/03_views_handoff.sql
-    └── 04_quality/01_dq_checks.sql
+│   ├── export_gold_handoff.py # Exportación Parquet + CSV y verificación de lectura
+│   ├── build_features.py      # Construcción de historial PIT (--check verifica 300 pedidos)
+│   ├── train_models.py        # Entrenamiento base (Logística y Árbol) y risk_scores.parquet
+│   ├── train_extra_models.py  # Comparativa complementaria (CART, ID3, RF, Bagging, Boosting)
+│   ├── train_advanced_models.py # CatBoost, LightGBM, reentrenamiento mensual y variables recientes
+│   └── quota_sensitivity.py   # Análisis de sensibilidad de cuota diaria
+├── sql/
+│   ├── 00_init/01_create_schemas.sql
+│   ├── 01_bronze/01_ddl_bronze.sql
+│   ├── 02_silver/01_ddl_silver.sql
+│   ├── 02_silver/02_load_silver.sql
+│   ├── 03_gold/01_ddl_gold.sql
+│   ├── 03_gold/02_load_gold.sql
+│   ├── 03_gold/03_views_handoff.sql
+│   └── 04_quality/01_dq_checks.sql
+└── tests/                    # Suite de pruebas estáticas y E2E del Data Warehouse
 ```
 
 ---
@@ -214,3 +237,35 @@ Consulta el detalle completo de columnas, reglas de exclusión y contrato de no-
   - Para la simulación de capacidad diaria de revisión al **10 %** sobre `vw_orders_modeling_base`, ordena las puntuaciones de riesgo con desempate determinista por `order_id ASC` y mide *recall* y *precision* de pedidos tardíos (`is_late = 1`).
 
 - **Disciplina Git:** `.gitignore` protege `.env`, `.venv/` y `data/raw/*.csv` para no versionar credenciales ni archivos crudos pesados. Verifica con `git status` antes de cualquier commit.
+
+---
+
+## 9. Reproducción Completa (Modelado, Notebooks y Artículo)
+
+Los snapshots de Gold ya están versionados en `data/exports/`, por lo que puedes reproducir la etapa analítica directamente sin levantar Docker (o después de correr las secciones 4–7):
+
+1. **Predictores PIT y experimentos base de modelado (`docs/modeling.md`):**
+   ```bash
+   .venv/bin/python scripts/build_features.py --check
+   .venv/bin/python scripts/train_models.py
+   ```
+   *(Opcional para los experimentos complementarios: `scripts/train_extra_models.py`, `scripts/train_advanced_models.py` y `scripts/quota_sensitivity.py`.)*
+
+2. **Notebooks CRISP-DM oficiales del artículo (ejecutar en este orden):**
+   - Primero ejecuta `notebooks/01_exploracion_y_preparacion.ipynb` (genera `data/features/orders_prepared_crisp.parquet`, que está en `.gitignore`, y las tablas/gráficas de `reports/eda/` y `reports/prep/`).
+   - Después ejecuta `notebooks/02_modelado_evaluacion_y_explicabilidad.ipynb` (consume `data/features/orders_prepared_crisp.parquet` y genera `reports/modeling_crisp/` y `reports/eval_crisp/`).
+
+3. **Compilación del artículo LaTeX:**
+   ```bash
+   cd article
+   pdflatex articulo_olist_equipo10.tex
+   bibtex articulo_olist_equipo10
+   pdflatex articulo_olist_equipo10.tex
+   pdflatex articulo_olist_equipo10.tex
+   ```
+
+4. **Suite de pruebas del Data Warehouse:**
+   ```bash
+   .venv/bin/python -m unittest discover -s tests -p "test_static_contracts.py" -v
+   ```
+   *(Con Docker activo, `.venv/bin/python -m unittest discover -s tests` corre la suite E2E completa contra PostgreSQL 16.)*

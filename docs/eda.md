@@ -1,7 +1,7 @@
 # Análisis Exploratorio de Datos (EDA): Predicción temprana de entregas tardías en Olist
 
 **Proyecto:** Minería de Datos — UNAM (IIMAS), Equipo 10  
-**Notebook fuente:** `notebooks/eda.ipynb`  
+**Notebook fuente:** `notebooks/01_exploracion_y_preparacion.ipynb`  
 **Base de datos analizada:** Vistas consolidadas de la capa *Gold* exportadas en `data/exports/`.
 
 ---

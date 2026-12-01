@@ -257,13 +257,28 @@ class TestStaticRepoAndInfraContracts(unittest.TestCase):
         )
         self.assertEqual(status.returncode, 0, f"git status failed: {status.stderr}")
 
-        head = subprocess.run(
-            ["git", "rev-parse", "--verify", "HEAD"],
+        inside = subprocess.run(
+            ["git", "rev-parse", "--is-inside-work-tree"],
             cwd=str(REPO_ROOT),
             capture_output=True,
             text=True,
         )
-        self.assertNotEqual(head.returncode, 0, "Repository must remain uncommitted (no HEAD commit)")
+        self.assertEqual(inside.returncode, 0, f"git rev-parse failed: {inside.stderr}")
+        self.assertEqual(inside.stdout.strip(), "true", "Repository must be a valid Git worktree")
+
+        # Sensitive/raw files must never be tracked by Git
+        tracked = subprocess.run(
+            ["git", "ls-files", ".env", ".venv", "data/raw/*.csv", "data/raw/*.zip"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(tracked.returncode, 0)
+        self.assertEqual(
+            tracked.stdout.strip(),
+            "",
+            f"Sensitive or raw files must not be tracked by Git: {tracked.stdout.strip()}",
+        )
 
         # Verify git check-ignore on sensitive/raw paths vs .gitkeep
         for ignored_path in (".env", ".venv/bin/python", "data/raw/olist_orders_dataset.csv", "data/raw/archive.zip"):
